@@ -1,9 +1,14 @@
 <?php
 /**
  * Planering: gemensamma funktioner (konfiguration, session, lagring).
- * Den här filen skriver aldrig ut något själv, så den är ofarlig att anropa direkt.
+ * Ska bara inkluderas; direktanrop ger 404.
  */
 declare(strict_types=1);
+
+if (realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
+    http_response_code(404);
+    exit('Sidan finns inte.');
+}
 
 final class PlaneringKonflikt extends RuntimeException {}
 

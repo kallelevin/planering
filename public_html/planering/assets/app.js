@@ -448,6 +448,12 @@
   ];
   const TYPNAMN = { reel: 'Reel', video: 'Video', bild: 'Bild', karusell: 'Karusell', text: 'Text' };
   const organiska = (p) => Math.max(0, (p.visningar || 0) - (p.betalda || 0));
+  // Inläggstext för listor: tar bort "❌❌❌Bokningen avslutad❌❌❌" och liknande som läggs till i efterhand
+  function inlaggText(t) {
+    const org = String(t || '');
+    const ren = org.replace(/[\u274C\u2716\u26D4\uFE0F]+\s*(bokningen|erbjudandet|tävlingen|beställningen)( är)? (avslutad|avslutat|slut|stängd)\s*[\u274C\u2716\u26D4\uFE0F]*/gi, ' ').replace(/\s+/g, ' ').trim();
+    return ren || org.replace(/\s+/g, ' ').trim();
+  }
   const interaktioner = (p) => (p.gilla || 0) + (p.kommentarer || 0) + (p.delningar || 0) + (p.sparade || 0);
   function lankNyckel(url) {
     const u = String(url || '');
@@ -609,7 +615,7 @@
         h('td', { class: 'c-datum', 'data-etikett': 'Datum' }, kortDatum(dag(p.datum)) + (dag(p.datum).slice(0, 4) !== idag().slice(0, 4) ? ' ' + dag(p.datum).slice(0, 4) : '')),
         h('td', { class: 'c-kanal', 'data-etikett': 'Kanal' }, kanalTagg(p.kanal), ' ', h('span', { class: 'typ-tagg' }, TYPNAMN[p.typ] || p.typ || '')),
         h('td', { class: 'c-text', 'data-etikett': 'Inlägg' },
-          p.lank ? h('a', { href: p.lank, target: '_blank', rel: 'noopener' }, (p.text || 'Öppna inlägget').slice(0, 90)) : (p.text || '').slice(0, 90),
+          p.lank ? h('a', { href: p.lank, target: '_blank', rel: 'noopener' }, inlaggText(p.text).slice(0, 90) || 'Öppna inlägget') : inlaggText(p.text).slice(0, 90),
           k ? h('button', { class: 'lank kort-lank', onclick: () => oppnaKort(k.id) }, 'Kort: ' + k.titel) : null),
         h('td', { class: 'c-tal', 'data-etikett': 'Visningar' }, tal(vis(p)),
           !p.betalda ? null
