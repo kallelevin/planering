@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['losenord'])) {
 }
 
 $namn = (string) ($kund['namn'] ?? $slug);
-$version = '1';
+$version = '2';
 ?><!doctype html>
 <html lang="sv">
 <head>

@@ -49,6 +49,11 @@
   function isoDatum(d) {
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
+  function veckonr(d) {
+    const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+    return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 86400000 + 1) / 7);
+  }
   function kortDatum(s) {
     if (!s) return '';
     const [, m, d] = s.split('-').map(Number);
@@ -255,13 +260,15 @@
       if (k.inspelning) (handelser[k.inspelning] ||= []).push({ typ: 'insp', k });
       if (k.publicering) (handelser[k.publicering] ||= []).push({ typ: 'publ', k });
     }
-    const rutnat = h('div', { class: 'kal-rutnat' }, VECKODAGAR.map((d) => h('div', { class: 'kal-veckodag' }, d)));
+    const rutnat = h('div', { class: 'kal-rutnat' }, h('div', { class: 'kal-veckodag kal-vecka-rubrik' }, 'V.'),
+      VECKODAGAR.map((d) => h('div', { class: 'kal-veckodag' }, d)));
     const d = new Date(start);
     const iDag = idag();
     for (let i = 0; i < 42; i++) {
       const iso = isoDatum(d);
       const utanfor = d.getMonth() !== man;
       if (i >= 35 && utanfor && d.getDate() < 8 && i % 7 === 0) break;
+      if (i % 7 === 0) rutnat.append(h('div', { class: 'kal-vecka' }, veckonr(d)));
       const dag = h('div', { class: 'kal-dag' + (utanfor ? ' utanfor' : '') + (iso === iDag ? ' idag' : '') },
         h('span', { class: 'kal-nr' }, d.getDate()),
         (handelser[iso] || []).map(({ typ, k }) =>

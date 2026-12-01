@@ -79,7 +79,9 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .prick { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-left: 8px; }
 .prick-insp { background: var(--insp); }
 .prick-publ { background: var(--publ); }
-.kal-rutnat { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--linje); border: 1px solid var(--linje); border-radius: 12px; overflow: hidden; }
+.kal-vecka { background: #efede8; font-size: 12px; color: var(--dov); padding: 10px 0; text-align: center; font-variant-numeric: tabular-nums; }
+.kal-vecka-rubrik { padding-left: 0; padding-right: 0; text-align: center; }
+.kal-rutnat { display: grid; grid-template-columns: 38px repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--linje); border: 1px solid var(--linje); border-radius: 12px; overflow: hidden; }
 .kal-veckodag { background: #efede8; font-size: 12px; color: var(--dov); padding: 8px; text-transform: uppercase; letter-spacing: .06em; }
 .kal-dag { background: var(--yta); min-height: 110px; padding: 6px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .kal-dag.utanfor { background: #faf9f7; }
@@ -132,6 +134,8 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
   .kol { scroll-snap-align: center; }
   .kalender { padding: 0 8px; }
   .kal-dag { min-height: 70px; padding: 3px; }
+  .kal-rutnat { grid-template-columns: 24px repeat(7, minmax(0, 1fr)); }
+  .kal-vecka { font-size: 10px; padding-top: 6px; }
   .kal-chip { font-size: 10.5px; padding: 2px 4px; }
   .kal-chip b { display: none; }
   .kal-forklaring { margin-left: 0; width: 100%; }
