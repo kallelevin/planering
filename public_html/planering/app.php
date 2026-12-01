@@ -1,0 +1,71 @@
+<?php
+/**
+ * Planering: inloggning och sidskal. Inkluderas från /planering/<kund>/index.php
+ * som sätter $slug. Direktanrop ger 404.
+ */
+declare(strict_types=1);
+require __DIR__ . '/lib.php';
+
+planering_sakerhetsheaders();
+
+if (!isset($slug) || !is_string($slug) || ($kund = planering_kund($slug)) === null) {
+    http_response_code(404);
+    exit('Sidan finns inte.');
+}
+
+planering_session_start();
+$h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+$bas = '/planering/' . $slug . '/';
+$fel = '';
+
+if (isset($_GET['logga-ut'])) {
+    unset($_SESSION['kunder'][$slug]);
+    header('Location: ' . $bas, true, 303);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['losenord'])) {
+    if (password_verify((string) $_POST['losenord'], (string) ($kund['losenord_hash'] ?? ''))) {
+        session_regenerate_id(true);
+        $_SESSION['kunder'][$slug] = time();
+        header('Location: ' . $bas, true, 303);
+        exit;
+    }
+    sleep(2); // bromsar gissningsförsök
+    $fel = 'Fel lösenord, försök igen.';
+}
+
+$namn = (string) ($kund['namn'] ?? $slug);
+$version = '1';
+?><!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title><?= $h($namn) ?> · Planering</title>
+<link rel="stylesheet" href="/planering/assets/app.css?v=<?= $version ?>">
+</head>
+<body>
+<?php if (!planering_inloggad($slug)): ?>
+  <main class="login">
+    <form method="post" class="login-kort" autocomplete="on">
+      <p class="login-overrubrik">Planering</p>
+      <h1><?= $h($namn) ?></h1>
+      <label for="losenord">Lösenord</label>
+      <input id="losenord" name="losenord" type="password" required autofocus autocomplete="current-password">
+      <?php if ($fel): ?><p class="login-fel"><?= $h($fel) ?></p><?php endif; ?>
+      <button type="submit">Logga in</button>
+      <p class="login-fot">Kalle Levin · Dal Solutions</p>
+    </form>
+  </main>
+<?php else: ?>
+  <div id="app"
+       data-api="/planering/api.php?kund=<?= $h(rawurlencode($slug)) ?>"
+       data-kund="<?= $h($namn) ?>"
+       data-slug="<?= $h($slug) ?>"
+       data-logga-ut="<?= $h($bas) ?>?logga-ut=1"></div>
+  <script src="/planering/assets/app.js?v=<?= $version ?>"></script>
+<?php endif; ?>
+</body>
+</html>
