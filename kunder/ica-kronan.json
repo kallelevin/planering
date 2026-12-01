@@ -1,5 +1,176 @@
 {
     "kund": "ICA Kronan",
-    "kort": [],
-    "uppdaterad": "2026-12-01T13:33:52+00:00"
+    "kort": [
+        {
+            "id": "1a231d24db6dwj7f",
+            "titel": "Filma blommor",
+            "beskrivning": "",
+            "status": "inspelad",
+            "inspelning": "2026-09-08",
+            "publicering": "",
+            "ansvarig": "Kalle",
+            "kanaler": [
+                "Instagram",
+                "Facebook"
+            ],
+            "kommentarer": [],
+            "skapad": "2026-12-01T13:36:35.000Z",
+            "andrad": "2026-12-01T13:36:35.000Z",
+            "skapadAv": "Kalle"
+        },
+        {
+            "id": "1a231d24db8pnp6x",
+            "titel": "Inspelning 22 sep",
+            "beskrivning": "Mötet hette bara \"Filma\" i kalendern. Fyll i vad som filmades.",
+            "status": "inspelad",
+            "inspelning": "2026-09-22",
+            "publicering": "",
+            "ansvarig": "Kalle",
+            "kanaler": [
+                "Instagram",
+                "Facebook"
+            ],
+            "kommentarer": [],
+            "skapad": "2026-12-01T13:36:35.000Z",
+            "andrad": "2026-12-01T13:36:35.000Z",
+            "skapadAv": "Kalle"
+        },
+        {
+            "id": "1a231d24dbad3p7o",
+            "titel": "Planering och filmning",
+            "beskrivning": "",
+            "status": "inspelad",
+            "inspelning": "2026-10-06",
+            "publicering": "",
+            "ansvarig": "Kalle",
+            "kanaler": [
+                "Instagram",
+                "Facebook"
+            ],
+            "kommentarer": [],
+            "skapad": "2026-12-01T13:36:35.000Z",
+            "andrad": "2026-12-01T13:36:35.000Z",
+            "skapadAv": "Kalle"
+        },
+        {
+            "id": "1a231d24dbcnqqor",
+            "titel": "Superdag v44",
+            "beskrivning": "Superdag vecka 44 (26 okt–1 nov).",
+            "status": "inspelad",
+            "inspelning": "2026-10-08",
+            "publicering": "",
+            "ansvarig": "Kalle",
+            "kanaler": [
+                "Instagram",
+                "Facebook"
+            ],
+            "kommentarer": [],
+            "skapad": "2026-12-01T13:36:35.000Z",
+            "andrad": "2026-12-01T13:36:35.000Z",
+            "skapadAv": "Kalle"
+        },
+        {
+            "id": "1a231d24dbeuaac1",
+            "titel": "Superdag",
+            "beskrivning": "",
+            "status": "inspelad",
+            "inspelning": "2026-11-17",
+            "publicering": "",
+            "ansvarig": "Kalle",
+            "kanaler": [
+                "Instagram",
+                "Facebook"
+            ],
+            "kommentarer": [],
+            "skapad": "2026-12-01T13:36:35.000Z",
+            "andrad": "2026-12-01T13:36:35.000Z",
+            "skapadAv": "Kalle"
+        },
+        {
+            "id": "1a231d24dc1mqcpi",
+            "titel": "Jultallrikens dag",
+            "beskrivning": "Jultallrikens dag är 18 december.",
+            "status": "planerad",
+            "inspelning": "2026-12-03",
+            "publicering": "",
+            "ansvarig": "Kalle",
+            "kanaler": [
+                "Instagram",
+                "Facebook"
+            ],
+            "kommentarer": [],
+            "skapad": "2026-12-01T13:36:35.000Z",
+            "andrad": "2026-12-01T13:36:35.000Z",
+            "skapadAv": "Kalle"
+        },
+        {
+            "id": "1a231d24dc36les2",
+            "titel": "Nordens Ark: intervju och Mellerudskanin",
+            "beskrivning": "Frågor till Nordens Ark:\n- Berätta om Nordens Ark, vad gör ni för skillnad?\n- Hur ser en arbetsdag ut för er här på Nordens Ark när det inte är säsong?\n- Hur kommer Nordens Ark att utvecklas, har ni nåt spännande på gång?\n- Vilka är era utmaningar?\n\nNA berättar om utmaningar och säger att de behöver sponsring och samarbeten med näringsliv, bland annat genom fodervärdsprogram, klipp till kanin.\n\nOm Mellerudskaninen:\n- Varför heter den Mellerudskanin?\n- Hur upptäcktes den och stämmer det att rasen nästan försvann?\n- Vilka är de största hoten mot Mellerudskanin idag?\n- Vad bidrar den med i det vilda?\n- Varför är kanin ett så populärt husdjur?\n- Om man skaffar kanin, ge mig tre viktiga saker man bör tänka på?",
+            "status": "planerad",
+            "inspelning": "2026-12-08",
+            "publicering": "",
+            "ansvarig": "Kalle",
+            "kanaler": [
+                "Instagram",
+                "Facebook"
+            ],
+            "kommentarer": [],
+            "skapad": "2026-12-01T13:36:35.000Z",
+            "andrad": "2026-12-01T13:36:35.000Z",
+            "skapadAv": "Kalle"
+        },
+        {
+            "id": "1a231d24dc5dqmun",
+            "titel": "Julhälsning från personalen",
+            "beskrivning": "Alla i personalen önskar god jul och gott nytt år.",
+            "status": "planerad",
+            "inspelning": "2026-12-17",
+            "publicering": "",
+            "ansvarig": "Kalle",
+            "kanaler": [
+                "Instagram",
+                "Facebook"
+            ],
+            "kommentarer": [],
+            "skapad": "2026-12-01T13:36:35.000Z",
+            "andrad": "2026-12-01T13:36:35.000Z",
+            "skapadAv": "Kalle"
+        },
+        {
+            "id": "1a231d24dc74pbbm",
+            "titel": "Seniorrabatt och familjerabatt jan/feb",
+            "beskrivning": "10 % rabatt på ett köp under januari/februari. Filmas samma dag som julhälsningen.",
+            "status": "planerad",
+            "inspelning": "2026-12-17",
+            "publicering": "",
+            "ansvarig": "Kalle",
+            "kanaler": [
+                "Instagram",
+                "Facebook"
+            ],
+            "kommentarer": [],
+            "skapad": "2026-12-01T13:36:35.000Z",
+            "andrad": "2026-12-01T13:36:35.000Z",
+            "skapadAv": "Kalle"
+        },
+        {
+            "id": "1a231d24dc9zqhv4",
+            "titel": "Rydbergs",
+            "beskrivning": "Preliminärt: står med frågetecken i kalendern.",
+            "status": "ide",
+            "inspelning": "2027-01-13",
+            "publicering": "",
+            "ansvarig": "Kalle",
+            "kanaler": [
+                "Instagram",
+                "Facebook"
+            ],
+            "kommentarer": [],
+            "skapad": "2026-12-01T13:36:35.000Z",
+            "andrad": "2026-12-01T13:36:35.000Z",
+            "skapadAv": "Kalle"
+        }
+    ],
+    "uppdaterad": "2026-12-01T13:36:35.000Z"
 }
