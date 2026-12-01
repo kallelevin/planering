@@ -1,4 +1,5 @@
 /* ICA Kronan: ICA-röd med vitt */
+@import url('typsnitt.css');
 :root {
   --accent: #e3000b;
   --accent-hover: #c20009;
@@ -23,3 +24,9 @@ body.har-tema .topp .sync-fel { color: #fff; font-weight: 600; }
 body.har-tema .topp .knapp-svart { background: #fff; border-color: #fff; color: #e3000b; }
 body.har-tema .topp .knapp-svart:hover { background: #ffe9ea; border-color: #ffe9ea; }
 body.har-tema .topp .badge { background: #e3000b; color: #fff; }
+
+/* rubriker i ICA Rubrik */
+body.har-tema h1, body.har-tema h2, body.har-tema h3,
+body.har-tema .ruta-varde { font-family: 'ICA Rubrik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; letter-spacing: 0; }
+body.har-tema .login-kort h1, body.har-tema .topp-titel h1 { font-weight: 900; }
+body.har-tema .login-logga { max-width: 200px; max-height: 98px; margin: 0 auto 18px; }
