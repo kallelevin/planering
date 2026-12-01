@@ -224,6 +224,8 @@
     kalender: h('button', { class: 'flik', onclick: () => byttVy('kalender') }, 'Kalender'),
   };
   const jagKnapp = h('button', { class: 'lank jag', onclick: () => valjJag() });
+  const forslagBadge = h('span', { class: 'badge', hidden: true });
+  const nyIdeKnapp = h('button', { class: 'knapp knapp-svart', onclick: () => oppnaNyIde() }, '+ Ny idé', forslagBadge);
   const huvud = h('header', { class: 'topp' },
     h('div', { class: 'topp-titel' },
       h('span', { class: 'overrubrik' }, 'Planering'),
@@ -232,7 +234,7 @@
     h('div', { class: 'topp-hoger' },
       statusEl,
       jagKnapp,
-      h('button', { class: 'knapp knapp-svart', onclick: () => oppnaKort(null) }, '+ Ny idé'),
+      nyIdeKnapp,
       h('a', { class: 'lank', href: rot.dataset.loggaUt }, 'Logga ut')));
   const yta = h('main', { class: 'yta' });
   rot.append(huvud, yta);
@@ -243,6 +245,10 @@
     vyKnappar.tavla.classList.toggle('aktiv', st.vy === 'tavla');
     vyKnappar.kalender.classList.toggle('aktiv', st.vy === 'kalender');
     jagKnapp.textContent = st.jag ? 'Du är: ' + st.jag : 'Vem är du?';
+    const antalForslag = st.data && Array.isArray(st.data.forslag) ? st.data.forslag.length : 0;
+    forslagBadge.hidden = !antalForslag;
+    forslagBadge.textContent = antalForslag;
+    nyIdeKnapp.title = antalForslag ? antalForslag + ' förslag från Claude väntar' : 'Ny idé';
     if (!st.data) { yta.replaceChildren(h('p', { class: 'laddar' }, 'Hämtar planeringen…')); return; }
     yta.replaceChildren(st.vy === 'kalender' ? ritaKalender() : ritaTavla());
   }
@@ -264,7 +270,7 @@
         h('header', { class: 'kol-huvud' },
           h('h2', {}, s.namn),
           h('span', { class: 'antal' }, kort.length),
-          s.id === 'ide' ? h('button', { class: 'kol-plus', title: 'Ny idé', onclick: () => oppnaKort(null) }, '+') : null),
+          s.id === 'ide' ? h('button', { class: 'kol-plus', title: 'Ny idé', onclick: () => oppnaNyIde() }, '+') : null),
         lista);
       kol.addEventListener('dragover', (e) => { e.preventDefault(); kol.classList.add('over'); });
       kol.addEventListener('dragleave', (e) => { if (!kol.contains(e.relatedTarget)) kol.classList.remove('over'); });
@@ -353,6 +359,73 @@
     bakgrund.remove();
     st.oppet = false;
     document.removeEventListener('keydown', bakgrund._esc);
+  }
+
+  /* ---------- ny idé + förslag från Claude ---------- */
+  function medLankar(text) {
+    return String(text).split(/(https?:\/\/[^\s)]+)/g).map((del, i) =>
+      i % 2 ? h('a', { href: del, target: '_blank', rel: 'noopener' }, del.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) : del);
+  }
+
+  function oppnaNyIde() {
+    if (!st.data || !(st.data.forslag || []).length) { oppnaKort(null); return; }
+    st.oppet = true;
+    const rubrik = h('h3', {});
+    const lista = h('div', { class: 'forslag-lista' });
+
+    const taBort = (d, fid) => { d.forslag = (d.forslag || []).filter((x) => x.id !== fid); };
+    function ritaForslag(fs) {
+      const beskr = String(fs.beskrivning || '').replace(/^Förslag från Claude[^\n]*\n+/, '');
+      const text = h('p', { class: 'forslag-text' + (beskr.length > 160 ? '' : ' oppen') }, medLankar(beskr));
+      const mer = beskr.length <= 160 ? null : h('button', { type: 'button', class: 'lank', onclick: () => {
+        text.classList.toggle('oppen');
+        mer.textContent = text.classList.contains('oppen') ? 'Visa mindre' : 'Visa mer';
+      } }, 'Visa mer');
+      return h('article', { class: 'forslag' },
+        h('h4', {}, fs.titel || 'Utan titel'),
+        fs.publicering ? h('p', { class: 'forslag-datum' }, 'Föreslagen publicering ' + kortDatum(fs.publicering)) : null,
+        text,
+        mer,
+        h('div', { class: 'forslag-knappar' },
+          h('button', { type: 'button', class: 'knapp', onclick: () => {
+            andra('Avfärdade förslaget "' + fs.titel + '"', (d) => {
+              taBort(d, fs.id);
+              d.avfardade = d.avfardade || [];
+              if (!d.avfardade.some((x) => x.id === fs.id)) d.avfardade.push({ id: fs.id, titel: fs.titel, datum: idag() });
+            });
+            fyll();
+          } }, 'Inte intressant'),
+          h('button', { type: 'button', class: 'knapp knapp-svart', onclick: () => {
+            const nu = new Date().toISOString();
+            andra('La till förslaget "' + fs.titel + '"', (d) => {
+              const x = (d.forslag || []).find((y) => y.id === fs.id);
+              taBort(d, fs.id);
+              if (x && !hitta(d, x.id)) d.kort.push({ ...x, status: 'ide', kommentarer: x.kommentarer || [], andrad: nu });
+            });
+            fyll();
+          } }, 'Lägg till som idé')));
+    }
+    function fyll() {
+      const f = st.data.forslag || [];
+      rubrik.textContent = 'Förslag från Claude (' + f.length + ')';
+      lista.replaceChildren(...(f.length ? f.map(ritaForslag)
+        : [h('p', { class: 'tom' }, 'Inga fler förslag just nu. Nya kommer varje måndag.')]));
+    }
+    fyll();
+
+    const modal = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true' },
+      h('div', { class: 'modal-huvud' },
+        h('h2', {}, 'Ny idé'),
+        h('button', { type: 'button', class: 'stang', 'aria-label': 'Stäng', onclick: () => stangModal(bakgrund) }, '×')),
+      h('button', { type: 'button', class: 'knapp knapp-svart knapp-bred', onclick: () => { stangModal(bakgrund); oppnaKort(null); } }, 'Skriv en egen idé'),
+      h('section', { class: 'forslag-sektion' },
+        rubrik,
+        h('p', { class: 'forslag-intro' }, 'Trender och idéer som Claude har hittat. Lägg till det ni gillar, så hamnar det i kolumnen Idé. Nya förslag kommer varje måndag.'),
+        lista));
+    const bakgrund = h('div', { class: 'bakgrund', onmousedown: (e) => { if (e.target === bakgrund) stangModal(bakgrund); } }, modal);
+    bakgrund._esc = (e) => { if (e.key === 'Escape') stangModal(bakgrund); };
+    document.addEventListener('keydown', bakgrund._esc);
+    document.body.append(bakgrund);
   }
 
   function oppnaKort(id) {
