@@ -64,6 +64,58 @@
     return d.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' }) + ' ' +
       d.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
   }
+  /* ---------- lägg till i kalender ---------- */
+  const ymd = (s) => s.replace(/-/g, '');
+  function nastaDag(s) { const [y, m, d] = s.split('-').map(Number); return isoDatum(new Date(y, m - 1, d + 1)); }
+  const planLank = () => location.origin + '/planering/' + SLUG + '/';
+  function handelse(k, typ) {
+    const datum = typ === 'insp' ? k.inspelning : k.publicering;
+    return {
+      uid: k.id + '-' + typ + '@kallelevin.se',
+      titel: (typ === 'insp' ? 'Inspelning: ' : 'Publicering: ') + (k.titel || 'Utan titel') + ' (' + KUND + ')',
+      text: (k.beskrivning ? k.beskrivning + '\n\n' : '') + 'Planering: ' + planLank(),
+      start: datum,
+      slut: nastaDag(datum),
+    };
+  }
+  const icsText = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  function icsVik(rad) {
+    const ut = [];
+    let r = rad;
+    while (r.length > 72) { ut.push(r.slice(0, 72)); r = ' ' + r.slice(72); }
+    ut.push(r);
+    return ut.join('\r\n');
+  }
+  function laddaNerIcs(handelser, filnamn) {
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const rader = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kalle Levin//Planering//SV', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    for (const e of handelser) {
+      rader.push('BEGIN:VEVENT', 'UID:' + e.uid, 'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + ymd(e.start), 'DTEND;VALUE=DATE:' + ymd(e.slut),
+        'SUMMARY:' + icsText(e.titel), 'DESCRIPTION:' + icsText(e.text), 'URL:' + planLank(),
+        'TRANSP:TRANSPARENT', 'END:VEVENT');
+    }
+    rader.push('END:VCALENDAR');
+    const blob = new Blob([rader.map(icsVik).join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+    const a = h('a', { href: URL.createObjectURL(blob), download: filnamn });
+    document.body.append(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  const googleLank = (e) => 'https://calendar.google.com/calendar/render?' +
+    new URLSearchParams({ action: 'TEMPLATE', text: e.titel, dates: ymd(e.start) + '/' + ymd(e.slut), details: e.text });
+  const outlookLank = (e) => 'https://outlook.office.com/calendar/0/deeplink/compose?' +
+    new URLSearchParams({ path: '/calendar/action/compose', rru: 'addevent', subject: e.titel, body: e.text, startdt: e.start, enddt: e.slut, allday: 'true' });
+  const filnamnFor = (s) => (s || 'planering').toLowerCase().replace(/[^a-z0-9åäö]+/g, '-').replace(/^-+|-+$/g, '') + '.ics';
+  function allaHandelser() {
+    const ut = [];
+    for (const k of st.data.kort) {
+      if (k.inspelning) ut.push(handelse(k, 'insp'));
+      if (k.publicering) ut.push(handelse(k, 'publ'));
+    }
+    return ut;
+  }
+
   const hitta = (data, id) => data.kort.find((k) => k.id === id);
   const statusNamn = (id) => (STATUSAR.find((s) => s.id === id) || STATUSAR[0]).namn;
 
@@ -286,7 +338,9 @@
         h('h2', {}, MANADER[man][0].toUpperCase() + MANADER[man].slice(1) + ' ' + ar),
         h('button', { class: 'knapp', onclick: () => flytta(1), 'aria-label': 'Nästa månad' }, '›'),
         h('button', { class: 'lank', onclick: () => { const n = new Date(); st.manad = new Date(n.getFullYear(), n.getMonth(), 1); rita(); } }, 'Idag'),
-        h('span', { class: 'kal-forklaring' }, h('i', { class: 'prick prick-insp' }), 'Inspelning', h('i', { class: 'prick prick-publ' }), 'Publicering')),
+        h('span', { class: 'kal-forklaring' }, h('i', { class: 'prick prick-insp' }), 'Inspelning', h('i', { class: 'prick prick-publ' }), 'Publicering',
+          h('button', { class: 'lank kal-export', title: 'Ladda ner alla inspelningar och publiceringar som en kalenderfil',
+            onclick: () => laddaNerIcs(allaHandelser(), filnamnFor(KUND + '-planering')) }, 'Alla till kalender (.ics)'))),
       rutnat,
       odaterade.length ? h('div', { class: 'odaterade' },
         h('h3', {}, 'Utan datum (' + odaterade.length + ')'),
@@ -376,6 +430,8 @@
         h('button', { type: 'submit', class: 'knapp knapp-svart' }, befintligt ? 'Spara' : 'Lägg till')));
 
     const modal = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true' }, form);
+    const kalLankar = befintligt ? ritaKalenderLankar(befintligt) : null;
+    if (kalLankar) modal.append(kalLankar);
     if (befintligt) modal.append(ritaKommentarer(befintligt));
     if (befintligt && (befintligt.skapad || befintligt.andrad)) {
       modal.append(h('p', { class: 'modal-fot' },
@@ -387,6 +443,21 @@
     document.addEventListener('keydown', bakgrund._esc);
     document.body.append(bakgrund);
     if (!befintligt) f.titel.focus();
+  }
+
+  function ritaKalenderLankar(k) {
+    const typer = [['insp', 'Inspelning', k.inspelning], ['publ', 'Publicering', k.publicering]].filter((t) => t[2]);
+    if (!typer.length) return null;
+    return h('section', { class: 'lagg-till' },
+      h('h3', {}, 'Lägg till i kalender'),
+      typer.map(([typ, namn, datum]) => {
+        const e = handelse(k, typ);
+        return h('div', { class: 'lagg-till-rad' },
+          h('span', { class: 'lagg-till-namn' }, h('i', { class: 'prick prick-' + typ }), namn + ' ' + kortDatum(datum)),
+          h('a', { class: 'knapp', href: outlookLank(e), target: '_blank', rel: 'noopener' }, 'Outlook'),
+          h('a', { class: 'knapp', href: googleLank(e), target: '_blank', rel: 'noopener' }, 'Google'),
+          h('button', { type: 'button', class: 'knapp', onclick: () => laddaNerIcs([e], filnamnFor(namn + '-' + k.titel)) }, 'Apple / .ics'));
+      }));
   }
 
   function ritaKommentarer(k) {
