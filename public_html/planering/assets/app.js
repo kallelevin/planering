@@ -142,7 +142,7 @@
     jag: ls.get('jag'),
     oppet: false,
     valdDag: null,
-    statFilter: { period: '30', fran: '', till: '', plattform: 'alla', typ: 'alla', sortering: 'visningar' },
+    statFilter: { period: '30', rackvidd: 'organiska', fran: '', till: '', plattform: 'alla', typ: 'alla', sortering: 'visningar' },
   };
 
   /* ---------- API ---------- */
@@ -499,6 +499,15 @@
     const f = st.statFilter;
     const dag = (iso) => String(iso || '').slice(0, 10);
     const forsta = alla.map((p) => dag(p.datum)).filter(Boolean).sort()[0];
+    // vilka visningar som räknas: organiska, betalda eller alla
+    const RV = {
+      organiska: { fn: organiska, rubrik: 'Organiska visningar', sma: 'organiska visningar' },
+      sponsrade: { fn: (p) => p.betalda || 0, rubrik: 'Betalda visningar', sma: 'betalda visningar' },
+      alla: { fn: (p) => p.visningar || 0, rubrik: 'Visningar totalt', sma: 'visningar totalt' },
+    };
+    const rv = RV[f.rackvidd] || RV.organiska;
+    const vis = rv.fn;
+    if (f.rackvidd === 'sponsrade') { const kvar = alla.filter((p) => p.betalda > 0); alla.length = 0; alla.push(...kvar); }
     const g = periodGranser(f, forsta);
     const iPeriod = (p, fran, till) => dag(p.datum) >= fran && dag(p.datum) <= till;
 
@@ -510,14 +519,14 @@
     // nyckeltal för perioden, jämfört med lika lång period innan
     const summera = (lista) => ({
       inlagg: lista.length,
-      visningar: lista.reduce((s, p) => s + organiska(p), 0),
+      visningar: lista.reduce((s, p) => s + vis(p), 0),
       interaktioner: lista.reduce((s, p) => s + interaktioner(p), 0),
     });
     const nuL = alla.filter((p) => iPeriod(p, g.fran, g.till));
     const foreL = g.fore ? alla.filter((p) => iPeriod(p, g.fore.fran, g.fore.till)) : [];
     const harFore = g.fore && foreL.length > 0;
     const sNu = summera(nuL), sFore = summera(foreL);
-    const snitt = (lista) => { const r = lista.filter((p) => p.typ === 'reel'); return r.length ? Math.round(r.reduce((s, p) => s + organiska(p), 0) / r.length) : null; };
+    const snitt = (lista) => { const r = lista.filter((p) => p.typ === 'reel'); return r.length ? Math.round(r.reduce((s, p) => s + vis(p), 0) / r.length) : null; };
     const snittReel = snitt(nuL), snittReelFore = snitt(foreL);
     const antalReels = nuL.filter((p) => p.typ === 'reel').length;
     const perKanal = (falt) => STAT_KANALER.map((kn) => {
@@ -533,11 +542,11 @@
     const ruta = (rubrik, varde, under, extra) => h('div', { class: 'stat-ruta' },
       h('span', { class: 'ruta-rubrik' }, rubrik), h('span', { class: 'ruta-varde' }, varde), under, extra || null);
     const rutor = h('div', { class: 'stat-rutor-rad' },
-      ruta('Organiska visningar', tal(sNu.visningar), andring(sNu.visningar, sFore.visningar), h('div', { class: 'ruta-kanaler' }, perKanal('visningar'))),
+      ruta(rv.rubrik, tal(sNu.visningar), andring(sNu.visningar, sFore.visningar), h('div', { class: 'ruta-kanaler' }, perKanal('visningar'))),
       ruta('Interaktioner', tal(sNu.interaktioner), andring(sNu.interaktioner, sFore.interaktioner), h('div', { class: 'ruta-kanaler' }, perKanal('interaktioner'))),
       ruta('Inlägg', tal(sNu.inlagg), andring(sNu.inlagg, sFore.inlagg), h('div', { class: 'ruta-kanaler' }, perKanal('inlagg'))),
       ruta('Snitt per Reel', snittReel === null ? 'Inga Reels' : tal(snittReel), snittReel === null ? null : andring(snittReel, snittReelFore || 0),
-        h('div', { class: 'ruta-kanaler' }, h('span', { class: 'ruta-kanal' }, tal(antalReels) + ' Reels, organiska visningar'))));
+        h('div', { class: 'ruta-kanaler' }, h('span', { class: 'ruta-kanal' }, tal(antalReels) + ' Reels, ' + rv.sma))));
 
     // diagram: veckor för kortare perioder, månader för längre
     const langd = dagarMellan(g.fran, g.till) + 1;
@@ -565,11 +574,11 @@
       const [y, m, dd] = dag(p.datum).split('-').map(Number);
       if (!y) continue;
       const i = sIndex[perManad ? y + '-' + String(m).padStart(2, '0') : isoVecka(new Date(y, m - 1, dd))];
-      if (i !== undefined) staplar[i].varden[p.kanal] += organiska(p);
+      if (i !== undefined) staplar[i].varden[p.kanal] += vis(p);
     }
     const diagram = ritaVeckodiagram(staplar);
 
-    const topp = [...nuL].sort((a, b) => organiska(b) - organiska(a)).slice(0, 5);
+    const topp = [...nuL].sort((a, b) => vis(b) - vis(a)).slice(0, 5);
 
     // filterrad
     const valj = (namn, alternativ, varde, nyckel) => h('label', { class: 'stat-filter' }, h('span', {}, namn),
@@ -579,12 +588,13 @@
       onchange: (e) => { f[nyckel] = e.target.value; rita(); } });
     const periodrad = h('div', { class: 'stat-periodrad' },
       valj('Period', PERIODER, f.period, 'period'),
+      valj('Visningar', [['organiska', 'Organiska'], ['sponsrade', 'Sponsrade'], ['alla', 'Båda']], f.rackvidd || 'organiska', 'rackvidd'),
       f.period === 'egen' ? h('span', { class: 'stat-egen' }, datumFalt('fran', g.fran), h('span', {}, 'till'), datumFalt('till', g.till)) : null,
       h('span', { class: 'stat-intervall' }, kortDatum(g.fran) + ' ' + g.fran.slice(0, 4) + ' till ' + kortDatum(g.till) + ' ' + g.till.slice(0, 4)));
 
     let rader = nuL.filter((p) => (f.plattform === 'alla' || p.kanal === f.plattform) && (f.typ === 'alla' || (f.typ === 'reel' ? p.typ === 'reel' : p.typ !== 'reel')));
     const sortFn = {
-      visningar: (a, b) => organiska(b) - organiska(a),
+      visningar: (a, b) => vis(b) - vis(a),
       interaktioner: (a, b) => interaktioner(b) - interaktioner(a),
       datum: (a, b) => String(b.datum).localeCompare(String(a.datum)),
     }[f.sortering];
@@ -598,8 +608,11 @@
         h('td', { class: 'c-text', 'data-etikett': 'Inlägg' },
           p.lank ? h('a', { href: p.lank, target: '_blank', rel: 'noopener' }, (p.text || 'Öppna inlägget').slice(0, 90)) : (p.text || '').slice(0, 90),
           k ? h('button', { class: 'lank kort-lank', onclick: () => oppnaKort(k.id) }, 'Kort: ' + k.titel) : null),
-        h('td', { class: 'c-tal', 'data-etikett': 'Visningar' }, tal(organiska(p)),
-          p.betalda ? h('span', { class: 'betalda' }, '+ ' + tal(p.betalda) + ' betalda') : null),
+        h('td', { class: 'c-tal', 'data-etikett': 'Visningar' }, tal(vis(p)),
+          !p.betalda ? null
+            : f.rackvidd === 'sponsrade' ? h('span', { class: 'betalda' }, '+ ' + tal(organiska(p)) + ' organiska')
+            : f.rackvidd === 'alla' ? h('span', { class: 'betalda' }, 'varav ' + tal(p.betalda) + ' betalda')
+            : h('span', { class: 'betalda' }, '+ ' + tal(p.betalda) + ' betalda')),
         kompakt ? null : h('td', { class: 'c-tal', 'data-etikett': 'Gilla' }, p.gilla == null ? '' : tal(p.gilla)),
         kompakt ? null : h('td', { class: 'c-tal', 'data-etikett': 'Komm.' }, p.kommentarer == null ? '' : tal(p.kommentarer)),
         kompakt ? null : h('td', { class: 'c-tal', 'data-etikett': 'Delningar' }, p.delningar == null ? '' : tal(p.delningar)),
@@ -617,14 +630,14 @@
     return h('div', { class: 'statistik' },
       h('div', { class: 'stat-huvud' },
         h('h2', {}, periodNamn),
-        h('p', { class: 'stat-kalla' }, 'Hämtat ' + (ks.uppdaterad ? tidText(ks.uppdaterad) : '') + ' från ContentStudio. Data finns från ' + kortDatum(forsta) + ' ' + forsta.slice(0, 4) + '. Facebook visas utan betald räckvidd.')),
+        h('p', { class: 'stat-kalla' }, 'Hämtat ' + (ks.uppdaterad ? tidText(ks.uppdaterad) : '') + ' från ContentStudio. Data finns från ' + kortDatum(forsta) + ' ' + forsta.slice(0, 4) + (f.rackvidd === 'sponsrade' ? '. Betald räckvidd finns bara för Facebook, sponsrade inlägg på Instagram syns inte i ContentStudio.' : '.'))),
       periodrad,
       rutor,
       h('section', { class: 'stat-sektion' },
-        h('div', { class: 'sektion-huvud' }, h('h3', {}, 'Organiska visningar per ' + (perManad ? 'månad' : 'vecka')),
+        h('div', { class: 'sektion-huvud' }, h('h3', {}, rv.rubrik + ' per ' + (perManad ? 'månad' : 'vecka')),
           h('div', { class: 'legend' }, STAT_KANALER.map((kn) => h('span', {}, h('i', { class: 'kanal-prick', style: 'background:' + kn.farg }), kn.namn)))),
         diagram),
-      h('section', { class: 'stat-sektion' }, h('h3', {}, 'Topp 5, organiska visningar'), topp.length ? tabell(topp, true) : h('p', { class: 'tom' }, 'Inga inlägg under perioden.')),
+      h('section', { class: 'stat-sektion' }, h('h3', {}, 'Topp 5, ' + rv.sma), topp.length ? tabell(topp, true) : h('p', { class: 'tom' }, 'Inga inlägg under perioden.')),
       h('section', { class: 'stat-sektion' },
         h('div', { class: 'sektion-huvud' }, h('h3', {}, 'Alla inlägg under perioden (' + rader.length + ')'),
           h('div', { class: 'stat-filterrad' },
