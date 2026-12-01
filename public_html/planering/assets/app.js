@@ -440,8 +440,8 @@
 
   /* ---------- statistik ---------- */
   const STAT_KANALER = [
-    { id: 'instagram', namn: 'Instagram', farg: '#257de0' },
-    { id: 'facebook', namn: 'Facebook', farg: '#f47230' },
+    { id: 'instagram', namn: 'Instagram', farg: '#f47230' },
+    { id: 'facebook', namn: 'Facebook', farg: '#257de0' },
   ];
   const TYPNAMN = { reel: 'Reel', video: 'Video', bild: 'Bild', karusell: 'Karusell', text: 'Text' };
   const organiska = (p) => Math.max(0, (p.visningar || 0) - (p.betalda || 0));
