@@ -378,12 +378,18 @@
 
     const falt = (etikett, el) => h('label', { class: 'falt' }, h('span', {}, etikett), el);
 
-    let taBortSteg = 0;
-    const taBortKnapp = befintligt ? h('button', { type: 'button', class: 'knapp knapp-fara', onclick: () => {
-      if (taBortSteg === 0) { taBortSteg = 1; taBortKnapp.textContent = 'Klicka igen för att ta bort'; return; }
+    let taBortTimer = null;
+    const taBortKnapp = befintligt ? h('button', { type: 'button', class: 'knapp-ta-bort', onclick: () => {
+      if (!taBortKnapp.classList.contains('bekrafta')) {
+        taBortKnapp.classList.add('bekrafta');
+        taBortKnapp.textContent = 'Klicka igen för att ta bort kortet för gott';
+        taBortTimer = setTimeout(() => { taBortKnapp.classList.remove('bekrafta'); taBortKnapp.textContent = 'Ta bort kortet'; }, 5000);
+        return;
+      }
+      clearTimeout(taBortTimer);
       andra('Tog bort "' + k.titel + '"', (d) => { d.kort = d.kort.filter((x) => x.id !== id); });
       stangModal(bakgrund);
-    } }, 'Ta bort') : null;
+    } }, 'Ta bort kortet') : null;
 
     const form = h('form', { class: 'modal-form', onsubmit: (e) => {
       e.preventDefault();
@@ -424,7 +430,6 @@
       h('div', { class: 'falt-rad' }, falt('Inspelning', f.inspelning), falt('Publicering', f.publicering)),
       h('div', { class: 'falt' }, h('span', {}, 'Kanaler'), h('div', { class: 'checkar' }, kanalRutor.map((r) => r.el))),
       h('div', { class: 'modal-knappar' },
-        taBortKnapp,
         h('span', { class: 'flex' }),
         h('button', { type: 'button', class: 'knapp', onclick: () => stangModal(bakgrund) }, 'Avbryt'),
         h('button', { type: 'submit', class: 'knapp knapp-svart' }, befintligt ? 'Spara' : 'Lägg till')));
@@ -438,6 +443,7 @@
         befintligt.skapad ? 'Skapad ' + tidText(befintligt.skapad) + (befintligt.skapadAv ? ' av ' + befintligt.skapadAv : '') : '',
         befintligt.andrad && befintligt.andrad !== befintligt.skapad ? ' · Ändrad ' + tidText(befintligt.andrad) : ''));
     }
+    if (taBortKnapp) modal.append(h('div', { class: 'ta-bort-sektion' }, taBortKnapp));
     const bakgrund = h('div', { class: 'bakgrund', onmousedown: (e) => { if (e.target === bakgrund) stangModal(bakgrund); } }, modal);
     bakgrund._esc = (e) => { if (e.key === 'Escape') stangModal(bakgrund); };
     document.addEventListener('keydown', bakgrund._esc);
