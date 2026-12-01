@@ -37,6 +37,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 /* ---------- topp ---------- */
 .topp { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 14px 24px; background: rgba(246,245,242,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linje); }
 .topp-titel h1 { font-size: 20px; line-height: 1.1; }
+.flikrad { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .flikar { display: flex; gap: 4px; background: #ebe9e4; padding: 3px; border-radius: 9px; }
 .flik { border: 0; background: transparent; padding: 6px 14px; border-radius: 7px; cursor: pointer; color: var(--dov); }
 .flik.aktiv { background: var(--yta); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
@@ -248,7 +249,9 @@ section[hidden] { display: none; }
   .topp { display: grid; grid-template-columns: 1fr auto; padding: 12px 14px; gap: 10px 12px; align-items: center; }
   .topp-titel { grid-column: 1; grid-row: 1; }
   .logga-ut { grid-column: 2; grid-row: 1; font-size: 13px; }
-  .flikar { grid-column: 1 / -1; justify-self: start; }
+  .flikrad { grid-column: 1 / -1; justify-self: stretch; gap: 8px; flex-wrap: nowrap; }
+  .flikrad .flik { padding: 6px 10px; }
+  .flikrad .knapp { padding: 8px 10px; white-space: nowrap; margin-left: auto; }
   .topp-hoger { grid-column: 1 / -1; margin-left: 0; justify-content: space-between; gap: 10px; }
   .topp-hoger .sync { order: 3; flex-basis: 100%; min-width: 0; }
   .agenda { display: block; padding: 0 0 8px; }

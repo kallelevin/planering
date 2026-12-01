@@ -249,11 +249,12 @@
       h('div', {},
         h('span', { class: 'overrubrik' }, 'Planering'),
         h('h1', {}, KUND))),
-    h('nav', { class: 'flikar' }, vyKnappar.tavla, vyKnappar.kalender, vyKnappar.statistik),
+    h('div', { class: 'flikrad' },
+      h('nav', { class: 'flikar' }, vyKnappar.tavla, vyKnappar.kalender, vyKnappar.statistik),
+      nyIdeKnapp),
     h('div', { class: 'topp-hoger' },
       statusEl,
-      jagKnapp,
-      nyIdeKnapp),
+      jagKnapp),
     h('a', { class: 'lank logga-ut', href: rot.dataset.loggaUt }, 'Logga ut'));
   const yta = h('main', { class: 'yta' });
   rot.append(huvud, yta);
@@ -264,7 +265,7 @@
     vyKnappar.tavla.classList.toggle('aktiv', st.vy === 'tavla');
     vyKnappar.kalender.classList.toggle('aktiv', st.vy === 'kalender');
     vyKnappar.statistik.classList.toggle('aktiv', st.vy === 'statistik');
-    jagKnapp.textContent = st.jag ? 'Du är: ' + st.jag : 'Vem är du?';
+    jagKnapp.textContent = st.jag ? 'Inloggad som: ' + st.jag : 'Vem är du?';
     const antalForslag = st.data && Array.isArray(st.data.forslag) ? st.data.forslag.length : 0;
     forslagBadge.hidden = !antalForslag;
     forslagBadge.textContent = antalForslag;
