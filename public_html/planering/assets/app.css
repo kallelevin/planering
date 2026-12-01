@@ -219,6 +219,10 @@ section[hidden] { display: none; }
 .diagram-tips[hidden] { display: none; }
 .diagram-tips span { display: inline-flex; align-items: center; gap: 6px; }
 .stat-filterrad { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat-periodrad { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--yta); border: 1px solid var(--linje); border-radius: 12px; padding: 10px 14px; }
+.stat-egen { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--dov); }
+.stat-egen input { border: 1px solid var(--linje); border-radius: 7px; padding: 4px 6px; background: #fff; font-size: 13px; }
+.stat-intervall { margin-left: auto; font-size: 12.5px; color: var(--dov); }
 .stat-filter { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--dov); }
 .stat-filter select { border: 1px solid var(--linje); border-radius: 7px; padding: 5px 8px; background: #fff; font-size: 13px; }
 .stat-tabell { width: 100%; border-collapse: collapse; font-size: 13.5px; }
