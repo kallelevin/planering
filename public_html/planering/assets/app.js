@@ -123,7 +123,7 @@
   const st = {
     data: null,
     sha: null,
-    vy: ls.get('vy') || 'tavla',
+    vy: 'kalender',
     manad: (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })(),
     jag: ls.get('jag'),
     oppet: false,
@@ -239,7 +239,7 @@
   const yta = h('main', { class: 'yta' });
   rot.append(huvud, yta);
 
-  function byttVy(vy) { st.vy = vy; ls.set('vy', vy); rita(); }
+  function byttVy(vy) { st.vy = vy; rita(); }
 
   function rita() {
     vyKnappar.tavla.classList.toggle('aktiv', st.vy === 'tavla');
