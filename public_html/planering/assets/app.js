@@ -69,7 +69,8 @@
   }
   function kortDatum(s) {
     if (!s) return '';
-    const [, m, d] = s.split('-').map(Number);
+    const [, m, d] = String(s).slice(0, 10).split('-').map(Number);
+    if (!m || !d || m < 1 || m > 12) return String(s);
     return d + ' ' + MANADER[m - 1].slice(0, 3);
   }
   function tidText(iso) {
@@ -141,6 +142,7 @@
     jag: ls.get('jag'),
     oppet: false,
     valdDag: null,
+    statFilter: { plattform: 'alla', typ: 'alla', sortering: 'visningar' },
   };
 
   /* ---------- API ---------- */
@@ -236,6 +238,7 @@
   const vyKnappar = {
     tavla: h('button', { class: 'flik', onclick: () => byttVy('tavla') }, 'Tavla'),
     kalender: h('button', { class: 'flik', onclick: () => byttVy('kalender') }, 'Kalender'),
+    statistik: h('button', { class: 'flik', onclick: () => byttVy('statistik') }, 'Statistik'),
   };
   const jagKnapp = h('button', { class: 'lank jag', onclick: () => valjJag() });
   const forslagBadge = h('span', { class: 'badge', hidden: true });
@@ -244,7 +247,7 @@
     h('div', { class: 'topp-titel' },
       h('span', { class: 'overrubrik' }, 'Planering'),
       h('h1', {}, KUND)),
-    h('nav', { class: 'flikar' }, vyKnappar.tavla, vyKnappar.kalender),
+    h('nav', { class: 'flikar' }, vyKnappar.tavla, vyKnappar.kalender, vyKnappar.statistik),
     h('div', { class: 'topp-hoger' },
       statusEl,
       jagKnapp,
@@ -258,13 +261,14 @@
   function rita() {
     vyKnappar.tavla.classList.toggle('aktiv', st.vy === 'tavla');
     vyKnappar.kalender.classList.toggle('aktiv', st.vy === 'kalender');
+    vyKnappar.statistik.classList.toggle('aktiv', st.vy === 'statistik');
     jagKnapp.textContent = st.jag ? 'Du är: ' + st.jag : 'Vem är du?';
     const antalForslag = st.data && Array.isArray(st.data.forslag) ? st.data.forslag.length : 0;
     forslagBadge.hidden = !antalForslag;
     forslagBadge.textContent = antalForslag;
     nyIdeKnapp.title = antalForslag ? antalForslag + ' förslag från Claude väntar' : 'Ny idé';
     if (!st.data) { yta.replaceChildren(h('p', { class: 'laddar' }, 'Hämtar planeringen…')); return; }
-    yta.replaceChildren(st.vy === 'kalender' ? ritaKalender() : ritaTavla());
+    yta.replaceChildren(st.vy === 'kalender' ? ritaKalender() : st.vy === 'statistik' ? ritaStatistik() : ritaTavla());
   }
 
   /* ---------- tavla ---------- */
@@ -432,6 +436,218 @@
         h('h3', {}, 'Utan datum (' + odaterade.length + ')'),
         h('div', { class: 'odaterade-lista' }, odaterade.map((k) =>
           h('button', { class: 'kal-chip', onclick: () => oppnaKort(k.id) }, k.titel || 'Utan titel')))) : null);
+  }
+
+  /* ---------- statistik ---------- */
+  const STAT_KANALER = [
+    { id: 'instagram', namn: 'Instagram', farg: '#257de0' },
+    { id: 'facebook', namn: 'Facebook', farg: '#f47230' },
+  ];
+  const TYPNAMN = { reel: 'Reel', video: 'Video', bild: 'Bild', karusell: 'Karusell', text: 'Text' };
+  const organiska = (p) => Math.max(0, (p.visningar || 0) - (p.betalda || 0));
+  const interaktioner = (p) => (p.gilla || 0) + (p.kommentarer || 0) + (p.delningar || 0) + (p.sparade || 0);
+  function lankNyckel(url) {
+    const u = String(url || '');
+    const ig = u.match(/instagram\.com\/(?:[^/]+\/)?(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/);
+    if (ig) return 'ig:' + ig[1];
+    const fb = u.match(/facebook\.com\/(?:.*\/)?(?:reel|videos|posts)\/(\d+)/) || u.match(/[?&](?:story_fbid|fbid|v)=(\d+)/);
+    if (fb) return 'fb:' + fb[1];
+    return u ? 'url:' + u.replace(/[?#].*$/, '').replace(/\/$/, '') : '';
+  }
+  function procent(nu, fore) {
+    if (!fore) return null;
+    return Math.round(((nu - fore) / fore) * 100);
+  }
+  function isoVecka(d) {
+    const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+    return t.getUTCFullYear() + '-' + String(veckonr(d)).padStart(2, '0');
+  }
+
+  function ritaStatistik() {
+    const ks = st.data.kontostatistik;
+    const alla = [];
+    for (const kn of STAT_KANALER) {
+      for (const p of ((ks && ks[kn.id] && ks[kn.id].inlagg) || [])) alla.push({ ...p, kanal: kn.id });
+    }
+    if (!alla.length) {
+      return h('div', { class: 'statistik' }, h('div', { class: 'stat-tom' },
+        h('h2', {}, 'Ingen statistik hämtad än'),
+        h('p', {}, 'Statistiken för Instagram och Facebook hämtas automatiskt varje måndag morgon och visas här.')));
+    }
+    // koppling inlägg -> kort via länkarna på korten
+    const kortPerLank = {};
+    for (const k of st.data.kort) for (const url of Object.values(k.inlagg || {})) { const n = lankNyckel(url); if (n) kortPerLank[n] = k; }
+    const kortFor = (p) => kortPerLank[lankNyckel(p.lank)] || null;
+
+    // nyckeltal: senaste 30 dagarna mot de 30 dagarna innan (efter publiceringsdatum)
+    const dag = (iso) => String(iso || '').slice(0, 10);
+    const nu = new Date();
+    const grans1 = isoDatum(new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() - 30));
+    const grans2 = isoDatum(new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() - 60));
+    const iPeriod = (p, fran, till) => dag(p.datum) > fran && dag(p.datum) <= till;
+    const summera = (lista) => ({
+      inlagg: lista.length,
+      visningar: lista.reduce((s, p) => s + organiska(p), 0),
+      interaktioner: lista.reduce((s, p) => s + interaktioner(p), 0),
+    });
+    const nuL = alla.filter((p) => iPeriod(p, grans1, '9999'));
+    const foreL = alla.filter((p) => iPeriod(p, grans2, grans1));
+    const sNu = summera(nuL), sFore = summera(foreL);
+    const reelsNu = nuL.filter((p) => p.typ === 'reel');
+    const snittReel = reelsNu.length ? Math.round(reelsNu.reduce((s, p) => s + organiska(p), 0) / reelsNu.length) : null;
+    const reelsFore = foreL.filter((p) => p.typ === 'reel');
+    const snittReelFore = reelsFore.length ? Math.round(reelsFore.reduce((s, p) => s + organiska(p), 0) / reelsFore.length) : null;
+    const perKanal = (falt) => STAT_KANALER.map((kn) => {
+      const v = summera(nuL.filter((p) => p.kanal === kn.id))[falt];
+      return h('span', { class: 'ruta-kanal' }, h('i', { class: 'kanal-prick', style: 'background:' + kn.farg }), kn.namn + ' ' + tal(v));
+    });
+    const andring = (a, b) => {
+      const pr = procent(a, b);
+      if (pr === null) return h('span', { class: 'ruta-andring' }, 'Inget att jämföra med');
+      return h('span', { class: 'ruta-andring' }, (pr > 0 ? '▲ +' : pr < 0 ? '▼ ' : '') + pr + ' % mot 30 dagarna innan');
+    };
+    const ruta = (rubrik, varde, under, extra) => h('div', { class: 'stat-ruta' },
+      h('span', { class: 'ruta-rubrik' }, rubrik), h('span', { class: 'ruta-varde' }, varde), under, extra || null);
+    const rutor = h('div', { class: 'stat-rutor-rad' },
+      ruta('Organiska visningar', tal(sNu.visningar), andring(sNu.visningar, sFore.visningar), h('div', { class: 'ruta-kanaler' }, perKanal('visningar'))),
+      ruta('Interaktioner', tal(sNu.interaktioner), andring(sNu.interaktioner, sFore.interaktioner), h('div', { class: 'ruta-kanaler' }, perKanal('interaktioner'))),
+      ruta('Inlägg', tal(sNu.inlagg), andring(sNu.inlagg, sFore.inlagg), h('div', { class: 'ruta-kanaler' }, perKanal('inlagg'))),
+      ruta('Snitt per Reel', snittReel === null ? 'Inga Reels' : tal(snittReel), snittReel === null ? null : andring(snittReel, snittReelFore),
+        h('div', { class: 'ruta-kanaler' }, h('span', { class: 'ruta-kanal' }, tal(reelsNu.length) + ' Reels, organiska visningar'))));
+
+    // diagram: organiska visningar per vecka, senaste 12 veckorna
+    const veckor = [];
+    for (let i = 11; i >= 0; i--) {
+      const d = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() - i * 7);
+      veckor.push({ nyckel: isoVecka(d), nr: veckonr(d), varden: { instagram: 0, facebook: 0 } });
+    }
+    const vIndex = Object.fromEntries(veckor.map((v, i) => [v.nyckel, i]));
+    for (const p of alla) {
+      const [y, m, dd] = dag(p.datum).split('-').map(Number);
+      if (!y) continue;
+      const i = vIndex[isoVecka(new Date(y, m - 1, dd))];
+      if (i !== undefined) veckor[i].varden[p.kanal] += organiska(p);
+    }
+    const diagram = ritaVeckodiagram(veckor);
+
+    // topplista
+    const topp = [...alla].sort((a, b) => organiska(b) - organiska(a)).slice(0, 5);
+
+    // tabell med filter
+    const f = st.statFilter;
+    const valj = (namn, alternativ, varde, nyckel) => h('label', { class: 'stat-filter' }, h('span', {}, namn),
+      h('select', { onchange: (e) => { f[nyckel] = e.target.value; rita(); } },
+        alternativ.map(([v, t]) => h('option', { value: v, selected: v === varde }, t))));
+    let rader = alla.filter((p) => (f.plattform === 'alla' || p.kanal === f.plattform) && (f.typ === 'alla' || (f.typ === 'reel' ? p.typ === 'reel' : p.typ !== 'reel')));
+    const sortFn = {
+      visningar: (a, b) => organiska(b) - organiska(a),
+      interaktioner: (a, b) => interaktioner(b) - interaktioner(a),
+      datum: (a, b) => String(b.datum).localeCompare(String(a.datum)),
+    }[f.sortering];
+    rader = rader.sort(sortFn);
+    const kanalTagg = (id) => { const kn = STAT_KANALER.find((k) => k.id === id); return h('span', { class: 'kanal-tagg' }, h('i', { class: 'kanal-prick', style: 'background:' + kn.farg }), kn.namn); };
+    const inlaggRad = (p, kompakt) => {
+      const k = kortFor(p);
+      const datumText = kortDatum(dag(p.datum));
+      return h('tr', {},
+        h('td', { class: 'c-datum', 'data-etikett': 'Datum' }, datumText),
+        h('td', { class: 'c-kanal', 'data-etikett': 'Kanal' }, kanalTagg(p.kanal), ' ', h('span', { class: 'typ-tagg' }, TYPNAMN[p.typ] || p.typ || '')),
+        h('td', { class: 'c-text', 'data-etikett': 'Inlägg' },
+          p.lank ? h('a', { href: p.lank, target: '_blank', rel: 'noopener' }, (p.text || 'Öppna inlägget').slice(0, 90)) : (p.text || '').slice(0, 90),
+          k ? h('button', { class: 'lank kort-lank', onclick: () => oppnaKort(k.id) }, 'Kort: ' + k.titel) : null),
+        h('td', { class: 'c-tal', 'data-etikett': 'Visningar' }, tal(organiska(p)),
+          p.betalda ? h('span', { class: 'betalda' }, '+ ' + tal(p.betalda) + ' betalda') : null),
+        kompakt ? null : h('td', { class: 'c-tal', 'data-etikett': 'Gilla' }, p.gilla == null ? '' : tal(p.gilla)),
+        kompakt ? null : h('td', { class: 'c-tal', 'data-etikett': 'Komm.' }, p.kommentarer == null ? '' : tal(p.kommentarer)),
+        kompakt ? null : h('td', { class: 'c-tal', 'data-etikett': 'Delningar' }, p.delningar == null ? '' : tal(p.delningar)),
+        kompakt ? null : h('td', { class: 'c-tal', 'data-etikett': 'Sparade' }, p.sparade == null ? '' : tal(p.sparade)),
+        kompakt ? h('td', { class: 'c-tal', 'data-etikett': 'Interaktioner' }, tal(interaktioner(p))) : null);
+    };
+    const tabell = (lista, kompakt) => h('table', { class: 'stat-tabell' + (kompakt ? ' kompakt' : '') },
+      h('thead', {}, h('tr', {},
+        h('th', {}, 'Datum'), h('th', {}, 'Kanal'), h('th', {}, 'Inlägg'), h('th', { class: 'c-tal' }, 'Visningar'),
+        kompakt ? h('th', { class: 'c-tal' }, 'Interaktioner')
+          : [h('th', { class: 'c-tal' }, 'Gilla'), h('th', { class: 'c-tal' }, 'Komm.'), h('th', { class: 'c-tal' }, 'Delningar'), h('th', { class: 'c-tal' }, 'Sparade')])),
+      h('tbody', {}, lista.map((p) => inlaggRad(p, kompakt))));
+
+    return h('div', { class: 'statistik' },
+      h('div', { class: 'stat-huvud' },
+        h('h2', {}, 'Senaste 30 dagarna'),
+        h('p', { class: 'stat-kalla' }, 'Hämtat ' + (ks.uppdaterad ? tidText(ks.uppdaterad) : '') + ' från ContentStudio. Facebook visas utan betald räckvidd.')),
+      rutor,
+      h('section', { class: 'stat-sektion' },
+        h('div', { class: 'sektion-huvud' }, h('h3', {}, 'Organiska visningar per vecka'),
+          h('div', { class: 'legend' }, STAT_KANALER.map((kn) => h('span', {}, h('i', { class: 'kanal-prick', style: 'background:' + kn.farg }), kn.namn)))),
+        diagram),
+      h('section', { class: 'stat-sektion' }, h('h3', {}, 'Topp 5, organiska visningar'), tabell(topp, true)),
+      h('section', { class: 'stat-sektion' },
+        h('div', { class: 'sektion-huvud' }, h('h3', {}, 'Alla inlägg (' + rader.length + ')'),
+          h('div', { class: 'stat-filterrad' },
+            valj('Kanal', [['alla', 'Alla'], ['instagram', 'Instagram'], ['facebook', 'Facebook']], f.plattform, 'plattform'),
+            valj('Typ', [['alla', 'Alla'], ['reel', 'Reels'], ['ovrigt', 'Övriga']], f.typ, 'typ'),
+            valj('Sortera', [['visningar', 'Visningar'], ['interaktioner', 'Interaktioner'], ['datum', 'Senaste']], f.sortering, 'sortering'))),
+        rader.length ? tabell(rader, false) : h('p', { class: 'tom' }, 'Inga inlägg matchar filtret.')));
+  }
+
+  function ritaVeckodiagram(veckor) {
+    const ram = h('div', { class: 'diagram-ram' });
+    let senaste = 0;
+    const ritaOm = () => {
+      const b = Math.round(ram.clientWidth);
+      if (!b || b === senaste) return;
+      senaste = b;
+      ram.replaceChildren(...ritaVeckodiagramSvg(veckor, b));
+    };
+    if (window.ResizeObserver) new ResizeObserver(ritaOm).observe(ram);
+    requestAnimationFrame(ritaOm);
+    return ram;
+  }
+
+  function ritaVeckodiagramSvg(veckor, B) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const s = (tagg, attr) => { const el = document.createElementNS(NS, tagg); for (const [k, v] of Object.entries(attr)) el.setAttribute(k, v); return el; };
+    const H = B < 500 ? 180 : 230, vansterM = 48, nedreM = 24, ovreM = 10;
+    const smal = B < 500;
+    const max = Math.max(1, ...veckor.flatMap((v) => Object.values(v.varden)));
+    const steg = Math.pow(10, Math.floor(Math.log10(max)));
+    const tak = Math.ceil(max / steg) * steg;
+    const y = (v) => ovreM + (H - ovreM - nedreM) * (1 - v / tak);
+    const svg = s('svg', { viewBox: '0 0 ' + B + ' ' + H, width: B, height: H, class: 'veckodiagram', role: 'img', 'aria-label': 'Organiska visningar per vecka, Instagram och Facebook' });
+    for (let i = 0; i <= 4; i++) {
+      const v = (tak / 4) * i;
+      svg.append(s('line', { x1: vansterM, x2: B, y1: y(v), y2: y(v), class: 'rutnat' }));
+      const t = s('text', { x: vansterM - 8, y: y(v) + 4, class: 'axel', 'text-anchor': 'end' }); t.textContent = tal(Math.round(v)); svg.append(t);
+    }
+    const grupp = (B - vansterM) / veckor.length;
+    const bredd = Math.min(18, (grupp - 10) / 2);
+    const tips = h('div', { class: 'diagram-tips', hidden: true });
+    veckor.forEach((v, i) => {
+      const x0 = vansterM + i * grupp + (grupp - (bredd * 2 + 2)) / 2;
+      STAT_KANALER.forEach((kn, j) => {
+        const val = v.varden[kn.id];
+        const top = y(val), bas = y(0), hojd = Math.max(0, bas - top);
+        const x = x0 + j * (bredd + 2);
+        const r = Math.min(4, hojd, bredd / 2);
+        const d = hojd <= 0 ? '' : 'M' + x + ',' + bas + ' V' + (top + r) + ' Q' + x + ',' + top + ' ' + (x + r) + ',' + top +
+          ' H' + (x + bredd - r) + ' Q' + (x + bredd) + ',' + top + ' ' + (x + bredd) + ',' + (top + r) + ' V' + bas + ' Z';
+        if (d) svg.append(s('path', { d, fill: kn.farg }));
+      });
+      if (!smal || i % 2 === 1) { const t = s('text', { x: vansterM + i * grupp + grupp / 2, y: H - 8, class: 'axel', 'text-anchor': 'middle' }); t.textContent = (smal ? '' : 'v.') + v.nr; svg.append(t); }
+      const traff = s('rect', { x: vansterM + i * grupp, y: 0, width: grupp, height: H - nedreM, class: 'traffyta' });
+      const visa = () => {
+        tips.replaceChildren(h('b', {}, 'Vecka ' + v.nr), ...STAT_KANALER.map((kn) => h('span', {}, h('i', { class: 'kanal-prick', style: 'background:' + kn.farg }), kn.namn + ': ' + tal(v.varden[kn.id]))));
+        tips.hidden = false;
+        const mitt = vansterM + i * grupp + grupp / 2;
+        tips.style.left = Math.min(B - 70, Math.max(70, mitt)) + 'px';
+      };
+      traff.addEventListener('mouseenter', visa);
+      traff.addEventListener('click', visa);
+      traff.addEventListener('mouseleave', () => { tips.hidden = true; });
+      svg.append(traff);
+    });
+    svg.append(s('line', { x1: vansterM, x2: B, y1: y(0), y2: y(0), class: 'baslinje' }));
+    return [svg, tips];
   }
 
   /* ---------- modal: kort ---------- */

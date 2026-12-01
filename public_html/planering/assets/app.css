@@ -186,6 +186,55 @@ a.knapp { text-decoration: none; color: var(--text); display: inline-block; }
 .kort-stat { margin: 7px 0 0; font-size: 12px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
 section[hidden] { display: none; }
 
+/* ---------- statistik ---------- */
+.statistik { display: flex; flex-direction: column; gap: 18px; }
+.stat-huvud { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.stat-huvud h2 { font-size: 20px; }
+.stat-huvud .stat-kalla { margin: 0; font-size: 12.5px; color: var(--dov); }
+.stat-tom { background: var(--yta); border: 1px solid var(--linje); border-radius: 12px; padding: 28px; text-align: center; }
+.stat-tom p { color: var(--dov); margin: 8px 0 0; }
+.stat-rutor-rad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stat-ruta { background: var(--yta); border: 1px solid var(--linje); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ruta-rubrik { font-size: 12px; color: var(--dov); text-transform: uppercase; letter-spacing: .06em; }
+.ruta-varde { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.ruta-andring { font-size: 12.5px; color: var(--dov); }
+.ruta-kanaler { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; font-size: 12.5px; color: var(--text); font-variant-numeric: tabular-nums; }
+.ruta-kanal { display: inline-flex; align-items: center; gap: 6px; }
+.kanal-prick { display: inline-block; width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.stat-sektion { background: var(--yta); border: 1px solid var(--linje); border-radius: 12px; padding: 16px; min-width: 0; }
+.stat-sektion h3 { font-size: 15px; margin-bottom: 10px; }
+.sektion-huvud { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.sektion-huvud h3 { margin: 0; }
+.legend { display: flex; gap: 14px; font-size: 13px; color: var(--text); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.diagram-ram { position: relative; }
+.diagram-ram { min-height: 180px; }
+.veckodiagram { display: block; max-width: 100%; }
+.veckodiagram .rutnat { stroke: #ecebe7; stroke-width: 1; }
+.veckodiagram .baslinje { stroke: #c9c6bf; stroke-width: 1; }
+.veckodiagram .axel { font-size: 11px; fill: var(--dov); font-variant-numeric: tabular-nums; }
+.veckodiagram .traffyta { fill: transparent; cursor: default; }
+.veckodiagram .traffyta:hover { fill: rgba(0,0,0,.035); }
+.diagram-tips { position: absolute; top: 4px; transform: translateX(-50%); background: var(--svart); color: #fff; border-radius: 8px; padding: 8px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 3px; pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.diagram-tips[hidden] { display: none; }
+.diagram-tips span { display: inline-flex; align-items: center; gap: 6px; }
+.stat-filterrad { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat-filter { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--dov); }
+.stat-filter select { border: 1px solid var(--linje); border-radius: 7px; padding: 5px 8px; background: #fff; font-size: 13px; }
+.stat-tabell { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.stat-tabell th { text-align: left; font-size: 11.5px; color: var(--dov); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; padding: 6px 8px; border-bottom: 1px solid var(--linje); }
+.stat-tabell td { padding: 9px 8px; border-bottom: 1px solid #f0efeb; vertical-align: top; }
+.stat-tabell tr:last-child td { border-bottom: 0; }
+.stat-tabell .c-tal { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat-tabell .c-datum { white-space: nowrap; color: var(--dov); }
+.stat-tabell .c-kanal { white-space: nowrap; }
+.stat-tabell .c-text a { color: var(--text); text-decoration: none; }
+.stat-tabell .c-text a:hover { text-decoration: underline; }
+.kanal-tagg { display: inline-flex; align-items: center; gap: 5px; }
+.typ-tagg { font-size: 11.5px; background: #f0eee9; border-radius: 5px; padding: 1px 6px; color: var(--dov); }
+.kort-lank { display: block; margin-top: 3px; font-size: 12px; text-align: left; }
+.betalda { display: block; font-size: 11px; color: var(--dov); }
+
 @media (max-width: 760px) {
   .topp { display: grid; grid-template-columns: 1fr auto; padding: 12px 14px; gap: 10px 12px; align-items: center; }
   .topp-titel { grid-column: 1; grid-row: 1; }
@@ -198,6 +247,17 @@ section[hidden] { display: none; }
   .kal-dag.vald { background: #eef2fb; box-shadow: inset 0 0 0 2px var(--insp); }
   .kal-dag .kal-chip { pointer-events: none; }
   .yta { padding: 14px 0 30px; }
+  .statistik { padding: 0 12px; }
+  .stat-rutor-rad { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ruta-varde { font-size: 22px; }
+  .stat-tabell thead { display: none; }
+  .stat-tabell, .stat-tabell tbody, .stat-tabell tr, .stat-tabell td { display: block; width: 100%; }
+  .stat-tabell tr { padding: 10px 0; border-bottom: 1px solid var(--linje); }
+  .stat-tabell td { border: 0; padding: 2px 0; text-align: left; }
+  .stat-tabell td.c-tal { text-align: left; display: inline-block; width: auto; margin-right: 12px; font-size: 12.5px; }
+  .stat-tabell td.c-tal::before { content: attr(data-etikett) ' '; color: var(--dov); }
+  .stat-tabell .betalda { display: inline; margin-left: 4px; }
+  .flikar { overflow-x: auto; max-width: 100%; }
   .tavla { grid-template-columns: repeat(7, 82vw); scroll-snap-type: x mandatory; padding: 0 14px 8px; }
   .kol { scroll-snap-align: center; }
   .kalender { padding: 0 8px; }
