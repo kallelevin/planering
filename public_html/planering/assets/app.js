@@ -269,7 +269,7 @@
     const antalForslag = st.data && Array.isArray(st.data.forslag) ? st.data.forslag.length : 0;
     forslagBadge.hidden = !antalForslag;
     forslagBadge.textContent = antalForslag;
-    nyIdeKnapp.title = antalForslag ? antalForslag + ' förslag från Claude väntar' : 'Ny idé';
+    nyIdeKnapp.title = antalForslag ? antalForslag + ' idéförslag väntar' : 'Ny idé';
     if (!st.data) { yta.replaceChildren(h('p', { class: 'laddar' }, 'Hämtar planeringen…')); return; }
     yta.replaceChildren(st.vy === 'kalender' ? ritaKalender() : st.vy === 'statistik' ? ritaStatistik() : ritaTavla());
   }
@@ -751,9 +751,10 @@
     const rubrik = h('h3', {});
     const lista = h('div', { class: 'forslag-lista' });
 
+    const utanForslagsrad = (t) => String(t || '').replace(/^(Förslag från Claude|Idéförslag)[^\n]*\n+/, '');
     const taBort = (d, fid) => { d.forslag = (d.forslag || []).filter((x) => x.id !== fid); };
     function ritaForslag(fs) {
-      const beskr = String(fs.beskrivning || '').replace(/^Förslag från Claude[^\n]*\n+/, '');
+      const beskr = utanForslagsrad(fs.beskrivning);
       const text = h('p', { class: 'forslag-text' + (beskr.length > 160 ? '' : ' oppen') }, medLankar(beskr));
       const mer = beskr.length <= 160 ? null : h('button', { type: 'button', class: 'lank', onclick: () => {
         text.classList.toggle('oppen');
@@ -778,14 +779,14 @@
             andra('La till förslaget "' + fs.titel + '"', (d) => {
               const x = (d.forslag || []).find((y) => y.id === fs.id);
               taBort(d, fs.id);
-              if (x && !hitta(d, x.id)) d.kort.push({ ...x, status: 'ide', kommentarer: x.kommentarer || [], andrad: nu });
+              if (x && !hitta(d, x.id)) d.kort.push({ ...x, beskrivning: utanForslagsrad(x.beskrivning), status: 'ide', kommentarer: x.kommentarer || [], andrad: nu });
             });
             fyll();
           } }, 'Lägg till som idé')));
     }
     function fyll() {
       const f = st.data.forslag || [];
-      rubrik.textContent = 'Förslag från Claude (' + f.length + ')';
+      rubrik.textContent = 'Idéförslag (' + f.length + ')';
       lista.replaceChildren(...(f.length ? f.map(ritaForslag)
         : [h('p', { class: 'tom' }, 'Inga fler förslag just nu. Nya kommer varje måndag.')]));
     }
@@ -798,7 +799,7 @@
       h('button', { type: 'button', class: 'knapp knapp-svart knapp-bred', onclick: () => { stangModal(bakgrund); oppnaKort(null); } }, 'Skriv en egen idé'),
       h('section', { class: 'forslag-sektion' },
         rubrik,
-        h('p', { class: 'forslag-intro' }, 'Trender och idéer som Claude har hittat. Lägg till det ni gillar, så hamnar det i kolumnen Idé. Nya förslag kommer varje måndag.'),
+        h('p', { class: 'forslag-intro' }, 'Trender och idéer som passar butiken just nu. Lägg till det ni gillar, så hamnar det i kolumnen Idé. Nya förslag kommer varje måndag.'),
         lista));
     const bakgrund = h('div', { class: 'bakgrund', onmousedown: (e) => { if (e.target === bakgrund) stangModal(bakgrund); } }, modal);
     bakgrund._esc = (e) => { if (e.key === 'Escape') stangModal(bakgrund); };
@@ -952,7 +953,7 @@
     if (befintligt) modal.append(ritaKommentarer(befintligt));
     if (befintligt && (befintligt.skapad || befintligt.andrad)) {
       modal.append(h('p', { class: 'modal-fot' },
-        befintligt.skapad ? 'Skapad ' + tidText(befintligt.skapad) + (befintligt.skapadAv ? ' av ' + befintligt.skapadAv : '') : '',
+        befintligt.skapad ? 'Skapad ' + tidText(befintligt.skapad) + (befintligt.skapadAv ? (befintligt.skapadAv === 'Claude' ? ', från idéförslagen' : ' av ' + befintligt.skapadAv) : '') : '',
         befintligt.andrad && befintligt.andrad !== befintligt.skapad ? ' · Ändrad ' + tidText(befintligt.andrad) : ''));
     }
     if (taBortKnapp) modal.append(h('div', { class: 'ta-bort-sektion' }, taBortKnapp));
