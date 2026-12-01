@@ -440,8 +440,8 @@
 
   /* ---------- statistik ---------- */
   const STAT_KANALER = [
-    { id: 'instagram', namn: 'Instagram', farg: '#f47230' },
-    { id: 'facebook', namn: 'Facebook', farg: '#257de0' },
+    { id: 'instagram', namn: 'Instagram', farg: '#f47230', ljus: '#f9b18d' },
+    { id: 'facebook', namn: 'Facebook', farg: '#257de0', ljus: '#87b8ee' },
   ];
   const TYPNAMN = { reel: 'Reel', video: 'Video', bild: 'Bild', karusell: 'Karusell', text: 'Text' };
   const organiska = (p) => Math.max(0, (p.visningar || 0) - (p.betalda || 0));
@@ -556,7 +556,7 @@
       let [y, m] = g.fran.split('-').map(Number);
       const [ty, tm] = g.till.split('-').map(Number);
       while (y < ty || (y === ty && m <= tm)) {
-        staplar.push({ nyckel: y + '-' + String(m).padStart(2, '0'), etikett: MANADER[m - 1].slice(0, 3), rubrik: MANADER[m - 1][0].toUpperCase() + MANADER[m - 1].slice(1) + ' ' + y, varden: { instagram: 0, facebook: 0 } });
+        staplar.push({ nyckel: y + '-' + String(m).padStart(2, '0'), etikett: MANADER[m - 1].slice(0, 3), rubrik: MANADER[m - 1][0].toUpperCase() + MANADER[m - 1].slice(1) + ' ' + y, varden: { instagram: 0, facebook: 0 }, betalda: { instagram: 0, facebook: 0 } });
         m++; if (m > 12) { m = 1; y++; }
       }
     } else {
@@ -566,7 +566,7 @@
       const [ty, tm, td] = g.till.split('-').map(Number);
       const slut = new Date(ty, tm - 1, td);
       for (const dt = new Date(start); dt <= slut; dt.setDate(dt.getDate() + 7)) {
-        staplar.push({ nyckel: isoVecka(dt), etikett: 'v.' + veckonr(dt), rubrik: 'Vecka ' + veckonr(dt), varden: { instagram: 0, facebook: 0 } });
+        staplar.push({ nyckel: isoVecka(dt), etikett: 'v.' + veckonr(dt), rubrik: 'Vecka ' + veckonr(dt), varden: { instagram: 0, facebook: 0 }, betalda: { instagram: 0, facebook: 0 } });
       }
     }
     const sIndex = Object.fromEntries(staplar.map((v, i) => [v.nyckel, i]));
@@ -574,9 +574,9 @@
       const [y, m, dd] = dag(p.datum).split('-').map(Number);
       if (!y) continue;
       const i = sIndex[perManad ? y + '-' + String(m).padStart(2, '0') : isoVecka(new Date(y, m - 1, dd))];
-      if (i !== undefined) staplar[i].varden[p.kanal] += vis(p);
+      if (i !== undefined) { staplar[i].varden[p.kanal] += vis(p); staplar[i].betalda[p.kanal] += p.betalda || 0; }
     }
-    const diagram = ritaVeckodiagram(staplar);
+    const diagram = ritaVeckodiagram(staplar, f.rackvidd === 'alla');
 
     const topp = [...nuL].sort((a, b) => vis(b) - vis(a)).slice(0, 5);
 
@@ -635,7 +635,9 @@
       rutor,
       h('section', { class: 'stat-sektion' },
         h('div', { class: 'sektion-huvud' }, h('h3', {}, rv.rubrik + ' per ' + (perManad ? 'månad' : 'vecka')),
-          h('div', { class: 'legend' }, STAT_KANALER.map((kn) => h('span', {}, h('i', { class: 'kanal-prick', style: 'background:' + kn.farg }), kn.namn)))),
+          h('div', { class: 'legend' }, STAT_KANALER.flatMap((kn) => f.rackvidd === 'alla'
+            ? [h('span', {}, h('i', { class: 'kanal-prick', style: 'background:' + kn.farg }), kn.namn + ' organiska'), h('span', {}, h('i', { class: 'kanal-prick', style: 'background:' + kn.ljus }), kn.namn + ' betalda')]
+            : h('span', {}, h('i', { class: 'kanal-prick', style: 'background:' + kn.farg }), kn.namn)))),
         diagram),
       h('section', { class: 'stat-sektion' }, h('h3', {}, 'Topp 5, ' + rv.sma), topp.length ? tabell(topp, true) : h('p', { class: 'tom' }, 'Inga inlägg under perioden.')),
       h('section', { class: 'stat-sektion' },
@@ -647,21 +649,21 @@
         rader.length ? tabell(rader, false) : h('p', { class: 'tom' }, 'Inga inlägg matchar filtret.')));
   }
 
-  function ritaVeckodiagram(veckor) {
+  function ritaVeckodiagram(veckor, delad) {
     const ram = h('div', { class: 'diagram-ram' });
     let senaste = 0;
     const ritaOm = () => {
       const b = Math.round(ram.clientWidth);
       if (!b || b === senaste) return;
       senaste = b;
-      ram.replaceChildren(...ritaVeckodiagramSvg(veckor, b));
+      ram.replaceChildren(...ritaVeckodiagramSvg(veckor, b, delad));
     };
     if (window.ResizeObserver) new ResizeObserver(ritaOm).observe(ram);
     requestAnimationFrame(ritaOm);
     return ram;
   }
 
-  function ritaVeckodiagramSvg(veckor, B) {
+  function ritaVeckodiagramSvg(veckor, B, delad) {
     const NS = 'http://www.w3.org/2000/svg';
     const s = (tagg, attr) => { const el = document.createElementNS(NS, tagg); for (const [k, v] of Object.entries(attr)) el.setAttribute(k, v); return el; };
     const H = B < 500 ? 180 : 230, vansterM = 48, nedreM = 24, ovreM = 10;
@@ -670,7 +672,7 @@
     const steg = Math.pow(10, Math.floor(Math.log10(max)));
     const tak = Math.ceil(max / steg) * steg;
     const y = (v) => ovreM + (H - ovreM - nedreM) * (1 - v / tak);
-    const svg = s('svg', { viewBox: '0 0 ' + B + ' ' + H, width: B, height: H, class: 'veckodiagram', role: 'img', 'aria-label': 'Organiska visningar över tid, Instagram och Facebook' });
+    const svg = s('svg', { viewBox: '0 0 ' + B + ' ' + H, width: B, height: H, class: 'veckodiagram', role: 'img', 'aria-label': 'Visningar över tid, Instagram och Facebook' });
     for (let i = 0; i <= 4; i++) {
       const v = (tak / 4) * i;
       svg.append(s('line', { x1: vansterM, x2: B, y1: y(v), y2: y(v), class: 'rutnat' }));
@@ -683,21 +685,34 @@
       const x0 = vansterM + i * grupp + (grupp - (bredd * 2 + 2)) / 2;
       STAT_KANALER.forEach((kn, j) => {
         const val = v.varden[kn.id];
-        const top = y(val), bas = y(0), hojd = Math.max(0, bas - top);
+        const bet = delad ? Math.min(val, v.betalda[kn.id] || 0) : 0;
         const x = x0 + j * (bredd + 2);
-        const r = Math.min(4, hojd, bredd / 2);
-        const d = hojd <= 0 ? '' : 'M' + x + ',' + bas + ' V' + (top + r) + ' Q' + x + ',' + top + ' ' + (x + r) + ',' + top +
-          ' H' + (x + bredd - r) + ' Q' + (x + bredd) + ',' + top + ' ' + (x + bredd) + ',' + (top + r) + ' V' + bas + ' Z';
-        if (d) svg.append(s('path', { d, fill: kn.farg }));
+        // stapel med rundad topp; betalda ovanpå organiska i ljusare färg, med 2 px glipa
+        const stapel = (fran, till, farg, rund) => {
+          const top = y(till), bas = y(fran), hojd = bas - top;
+          if (hojd <= 0) return;
+          const r = rund ? Math.min(4, hojd, bredd / 2) : 0;
+          const d = 'M' + x + ',' + bas + ' V' + (top + r) + ' Q' + x + ',' + top + ' ' + (x + r) + ',' + top +
+            ' H' + (x + bredd - r) + ' Q' + (x + bredd) + ',' + top + ' ' + (x + bredd) + ',' + (top + r) + ' V' + bas + ' Z';
+          svg.append(s('path', { d, fill: farg }));
+        };
+        const org = val - bet;
+        if (bet > 0) {
+          stapel(0, org, kn.farg, false);
+          const glipa = org > 0 ? tak * 2 / (H - ovreM - nedreM) : 0;
+          stapel(Math.min(val, org + glipa), val, kn.ljus, true);
+        } else stapel(0, val, kn.farg, true);
       });
       const var_n = Math.max(1, Math.ceil(veckor.length / (smal ? 6 : 14)));
       if ((veckor.length - 1 - i) % var_n === 0) { const t = s('text', { x: vansterM + i * grupp + grupp / 2, y: H - 8, class: 'axel', 'text-anchor': 'middle' }); t.textContent = smal ? v.etikett.replace('v.', '') : v.etikett; svg.append(t); }
       const traff = s('rect', { x: vansterM + i * grupp, y: 0, width: grupp, height: H - nedreM, class: 'traffyta' });
       const visa = () => {
-        tips.replaceChildren(h('b', {}, v.rubrik), ...STAT_KANALER.map((kn) => h('span', {}, h('i', { class: 'kanal-prick', style: 'background:' + kn.farg }), kn.namn + ': ' + tal(v.varden[kn.id]))));
+        tips.replaceChildren(h('b', {}, v.rubrik), ...STAT_KANALER.map((kn) => h('span', {}, h('i', { class: 'kanal-prick', style: 'background:' + kn.farg }),
+          kn.namn + ': ' + tal(v.varden[kn.id]) + (delad && v.betalda[kn.id] ? ' (' + tal(v.varden[kn.id] - v.betalda[kn.id]) + ' organiska, ' + tal(v.betalda[kn.id]) + ' betalda)' : ''))));
         tips.hidden = false;
         const mitt = vansterM + i * grupp + grupp / 2;
-        tips.style.left = Math.min(B - 70, Math.max(70, mitt)) + 'px';
+        const halv = (tips.offsetWidth || 140) / 2;
+        tips.style.left = Math.min(B - halv, Math.max(halv, mitt)) + 'px';
       };
       traff.addEventListener('mouseenter', visa);
       traff.addEventListener('click', visa);
