@@ -260,11 +260,14 @@
     return da.localeCompare(db) || (a.skapad || '').localeCompare(b.skapad || '');
   }
 
+  const senasteDatum = (k) => [k.inspelning, k.publicering].filter(Boolean).sort().pop() || '';
+  const arTidigare = (k) => ['planerad', 'inspelad'].includes(k.status) && !!senasteDatum(k) && senasteDatum(k) < idag();
+
   function ritaTavla() {
     const tavla = h('div', { class: 'tavla' });
     for (const s of STATUSAR) {
-      const kort = st.data.kort.filter((k) => (k.status || 'ide') === s.id).sort(sortera);
-      const lista = h('div', { class: 'kol-lista' }, kort.map(ritaKortRad));
+      const kort = st.data.kort.filter((k) => (k.status || 'ide') === s.id && !arTidigare(k)).sort(sortera);
+      const lista = h('div', { class: 'kol-lista' }, kort.map((k) => ritaKortRad(k)));
       if (!kort.length) lista.append(h('p', { class: 'tom' }, s.id === 'ide' ? 'Inga idéer än. Lägg till en!' : 'Dra hit ett kort'));
       const kol = h('section', { class: 'kol kol-' + s.id },
         h('header', { class: 'kol-huvud' },
@@ -287,18 +290,27 @@
       });
       tavla.append(kol);
     }
+    const gamla = st.data.kort.filter(arTidigare).sort((a, b) => senasteDatum(b).localeCompare(senasteDatum(a)));
+    tavla.append(h('section', { class: 'kol kol-tidigare' },
+      h('header', { class: 'kol-huvud' },
+        h('h2', {}, 'Tidigare'),
+        h('span', { class: 'antal' }, gamla.length)),
+      h('div', { class: 'kol-lista' },
+        gamla.length ? gamla.map((k) => ritaKortRad(k, true))
+          : h('p', { class: 'tom' }, 'Planerade och inspelade kort vars datum har passerat hamnar här.'))));
     return tavla;
   }
 
-  function ritaKortRad(k) {
+  function ritaKortRad(k, visaStatus) {
     const antal = (k.kommentarer || []).length;
     const el = h('article', { class: 'kort', draggable: 'true', tabindex: '0', onclick: () => oppnaKort(k.id),
       onkeydown: (e) => { if (e.key === 'Enter') oppnaKort(k.id); } },
       h('h3', {}, k.titel || 'Utan titel'),
       (k.inspelning || k.publicering) ? h('p', { class: 'kort-datum' },
-        k.inspelning ? h('span', {}, 'Insp. ' + kortDatum(k.inspelning)) : null,
-        k.publicering ? h('span', {}, 'Publ. ' + kortDatum(k.publicering)) : null) : null,
+        k.inspelning ? h('span', { class: 'd-insp' }, 'Insp. ' + kortDatum(k.inspelning)) : null,
+        k.publicering ? h('span', { class: 'd-publ' }, 'Publ. ' + kortDatum(k.publicering)) : null) : null,
       h('p', { class: 'kort-meta' },
+        visaStatus ? h('span', { class: 'tagg tagg-status' }, statusNamn(k.status)) : null,
         k.ansvarig ? h('span', { class: 'tagg' }, k.ansvarig) : null,
         (k.kanaler || []).length ? h('span', { class: 'kanaler' }, k.kanaler.join(' · ')) : null,
         antal ? h('span', { class: 'kommentarer' }, antal + (antal === 1 ? ' kommentar' : ' kommentarer')) : null));
