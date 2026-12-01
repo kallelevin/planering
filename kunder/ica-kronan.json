@@ -1,0 +1,23 @@
+{
+    "kund": "ICA Kronan",
+    "kort": [
+        {
+            "id": "mx4kuyr7nasex",
+            "titel": "Test",
+            "beskrivning": "Test",
+            "status": "planerad",
+            "inspelning": "2026-12-16",
+            "publicering": "2026-12-24",
+            "ansvarig": "Båda",
+            "kanaler": [
+                "Instagram",
+                "Facebook"
+            ],
+            "kommentarer": [],
+            "skapad": "2026-12-01T10:52:08.947Z",
+            "andrad": "2026-12-01T10:52:08.947Z",
+            "skapadAv": "Kalle"
+        }
+    ],
+    "uppdaterad": "2026-12-01T10:52:10+00:00"
+}
