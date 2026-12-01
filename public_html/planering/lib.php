@@ -55,6 +55,13 @@ function planering_session_start(): void
     $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
     $trettioDagar = 60 * 60 * 24 * 30;
+    // Egen sessionsmapp utanför webbroten, så att serverns gemensamma städning inte loggar ut någon i förtid.
+    $mapp = planering_privat_mapp('sessioner');
+    if ($mapp !== null) {
+        session_save_path($mapp);
+        ini_set('session.gc_probability', '1');
+        ini_set('session.gc_divisor', '100');
+    }
     ini_set('session.gc_maxlifetime', (string) $trettioDagar);
     ini_set('session.use_strict_mode', '1');
     session_name('planering_sess');
@@ -66,6 +73,80 @@ function planering_session_start(): void
         'samesite' => 'Lax',
     ]);
     session_start();
+}
+
+/** Mapp för privata filer (sessioner, spärrar) bredvid public_html. Null om den inte går att skapa. */
+function planering_privat_mapp(string $namn): ?string
+{
+    $bas = planering_config()['privat_mapp'] ?? (dirname(__DIR__, 2) . '/planering-privat');
+    $mapp = rtrim($bas, '/') . '/' . $namn;
+    if (!is_dir($mapp) && !@mkdir($mapp, 0700, true)) {
+        return null;
+    }
+    return is_writable($mapp) ? $mapp : null;
+}
+
+/* ---------- spärr mot gissning av lösenord ---------- */
+
+const PLANERING_MAX_FORSOK = 5;
+const PLANERING_SPARRTID = 15 * 60;
+
+function planering_sparr_fil(): ?string
+{
+    $mapp = planering_privat_mapp('sparrar');
+    if ($mapp === null) {
+        return null;
+    }
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'okand');
+    return $mapp . '/' . hash('sha256', $ip) . '.json';
+}
+
+/** Sekunder kvar av spärren, 0 om ingen spärr. */
+function planering_sparrad(): int
+{
+    $fil = planering_sparr_fil();
+    if ($fil === null || !is_file($fil)) {
+        return 0;
+    }
+    $d = json_decode((string) @file_get_contents($fil), true) ?: [];
+    return max(0, (int) ($d['sparrTill'] ?? 0) - time());
+}
+
+function planering_misslyckat_forsok(): void
+{
+    $fil = planering_sparr_fil();
+    if ($fil === null) {
+        return;
+    }
+    $fp = @fopen($fil, 'c+');
+    if (!$fp) {
+        return;
+    }
+    flock($fp, LOCK_EX);
+    $d = json_decode((string) stream_get_contents($fp), true) ?: [];
+    $nu = time();
+    if (($d['forst'] ?? 0) < $nu - PLANERING_SPARRTID) {
+        $d = ['forst' => $nu, 'antal' => 0];
+    }
+    $d['antal'] = (int) ($d['antal'] ?? 0) + 1;
+    if ($d['antal'] >= PLANERING_MAX_FORSOK) {
+        $d['sparrTill'] = $nu + PLANERING_SPARRTID;
+        $d['antal'] = 0;
+        $d['forst'] = $nu;
+    }
+    ftruncate($fp, 0);
+    rewind($fp);
+    fwrite($fp, (string) json_encode($d));
+    flock($fp, LOCK_UN);
+    fclose($fp);
+}
+
+function planering_lyckat_forsok(): void
+{
+    $fil = planering_sparr_fil();
+    if ($fil !== null && is_file($fil)) {
+        @unlink($fil);
+    }
 }
 
 function planering_inloggad(string $slug): bool

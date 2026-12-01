@@ -25,18 +25,27 @@ if (isset($_GET['logga-ut'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['losenord'])) {
-    if (password_verify((string) $_POST['losenord'], (string) ($kund['losenord_hash'] ?? ''))) {
+    $kvar = planering_sparrad();
+    if ($kvar > 0) {
+        $fel = 'För många felaktiga försök. Försök igen om ' . max(1, (int) ceil($kvar / 60)) . ' minuter.';
+    } elseif (password_verify((string) $_POST['losenord'], (string) ($kund['losenord_hash'] ?? ''))) {
+        planering_lyckat_forsok();
         session_regenerate_id(true);
         $_SESSION['kunder'][$slug] = time();
         header('Location: ' . $bas, true, 303);
         exit;
+    } else {
+        planering_misslyckat_forsok();
+        sleep(1); // bromsar gissningsförsök
+        $kvar = planering_sparrad();
+        $fel = $kvar > 0
+            ? 'För många felaktiga försök. Försök igen om ' . max(1, (int) ceil($kvar / 60)) . ' minuter.'
+            : 'Fel lösenord, försök igen.';
     }
-    sleep(2); // bromsar gissningsförsök
-    $fel = 'Fel lösenord, försök igen.';
 }
 
 $namn = (string) ($kund['namn'] ?? $slug);
-$version = '7';
+$version = '8';
 ?><!doctype html>
 <html lang="sv">
 <head>

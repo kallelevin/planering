@@ -17,6 +17,19 @@
     { id: 'publicerad', namn: 'Publicerad' },
   ];
   const KANALER = ['Instagram', 'Facebook', 'TikTok'];
+  const PLATTFORMAR = [
+    { id: 'instagram', namn: 'Instagram', matt: [['visningar', 'Visningar'], ['gilla', 'Gilla'], ['kommentarer', 'Kommentarer'], ['delningar', 'Delningar'], ['sparade', 'Sparade']] },
+    { id: 'facebook', namn: 'Facebook', matt: [['visningar', 'Visningar'], ['gilla', 'Reaktioner'], ['kommentarer', 'Kommentarer'], ['delningar', 'Delningar']] },
+  ];
+  const tal = (n) => Number(n).toLocaleString('sv-SE');
+  function statSumma(k) {
+    const s = { visningar: 0, gilla: 0, finns: false };
+    for (const pl of Object.values(k.statistik || {})) {
+      if (pl.visningar != null) { s.visningar += pl.visningar; s.finns = true; }
+      if (pl.gilla != null) { s.gilla += pl.gilla; s.finns = true; }
+    }
+    return s;
+  }
   const ANSVARIGA = ['Kalle', KUND, 'Båda'];
   const MANADER = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
   const VECKODAGAR = ['Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör', 'Sön'];
@@ -127,6 +140,7 @@
     manad: (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })(),
     jag: ls.get('jag'),
     oppet: false,
+    valdDag: null,
   };
 
   /* ---------- API ---------- */
@@ -234,8 +248,8 @@
     h('div', { class: 'topp-hoger' },
       statusEl,
       jagKnapp,
-      nyIdeKnapp,
-      h('a', { class: 'lank', href: rot.dataset.loggaUt }, 'Logga ut')));
+      nyIdeKnapp),
+    h('a', { class: 'lank logga-ut', href: rot.dataset.loggaUt }, 'Logga ut'));
   const yta = h('main', { class: 'yta' });
   rot.append(huvud, yta);
 
@@ -301,6 +315,12 @@
     return tavla;
   }
 
+  function statRad(k) {
+    const s = statSumma(k);
+    if (!s.finns) return null;
+    return h('p', { class: 'kort-stat' }, tal(s.visningar) + ' visningar · ' + tal(s.gilla) + ' gilla');
+  }
+
   function ritaKortRad(k, visaStatus) {
     const antal = (k.kommentarer || []).length;
     const el = h('article', { class: 'kort', draggable: 'true', tabindex: '0', onclick: () => oppnaKort(k.id),
@@ -313,7 +333,8 @@
         visaStatus ? h('span', { class: 'tagg tagg-status' }, statusNamn(k.status)) : null,
         k.ansvarig ? h('span', { class: 'tagg' }, k.ansvarig) : null,
         (k.kanaler || []).length ? h('span', { class: 'kanaler' }, k.kanaler.join(' · ')) : null,
-        antal ? h('span', { class: 'kommentarer' }, antal + (antal === 1 ? ' kommentar' : ' kommentarer')) : null));
+        antal ? h('span', { class: 'kommentarer' }, antal + (antal === 1 ? ' kommentar' : ' kommentarer')) : null),
+      statRad(k));
     el.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/plain', k.id); el.classList.add('drar'); });
     el.addEventListener('dragend', () => el.classList.remove('drar'));
     return el;
@@ -339,16 +360,62 @@
       const utanfor = d.getMonth() !== man;
       if (i >= 35 && utanfor && d.getDate() < 8 && i % 7 === 0) break;
       if (i % 7 === 0) rutnat.append(h('div', { class: 'kal-vecka' }, veckonr(d)));
-      const dag = h('div', { class: 'kal-dag' + (utanfor ? ' utanfor' : '') + (iso === iDag ? ' idag' : '') },
+      const dag = h('div', { class: 'kal-dag' + (utanfor ? ' utanfor' : '') + (iso === iDag ? ' idag' : '') + (iso === st.valdDag ? ' vald' : ''),
+        onclick: (e) => { if (e.target.closest('.kal-chip')) return; st.valdDag = st.valdDag === iso ? null : iso; rita(); } },
         h('span', { class: 'kal-nr' }, d.getDate()),
-        (handelser[iso] || []).map(({ typ, k }) =>
-          h('button', { class: 'kal-chip chip-' + typ + ' status-' + (k.status || 'ide'), onclick: () => oppnaKort(k.id),
-            title: (typ === 'insp' ? 'Inspelning: ' : 'Publicering: ') + (k.titel || '') },
-            h('b', {}, typ === 'insp' ? 'Insp' : 'Publ'), ' ', k.titel || 'Utan titel')));
+        (handelser[iso] || []).map(({ typ, k }) => {
+          const chip = h('button', { class: 'kal-chip chip-' + typ + ' status-' + (k.status || 'ide'), draggable: 'true', onclick: () => oppnaKort(k.id),
+            title: (typ === 'insp' ? 'Inspelning: ' : 'Publicering: ') + (k.titel || '') + ' (dra till en annan dag för att flytta)' },
+            h('b', {}, typ === 'insp' ? 'Insp' : 'Publ'), ' ', k.titel || 'Utan titel');
+          chip.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/plain', k.id + '|' + typ); chip.classList.add('drar'); });
+          chip.addEventListener('dragend', () => chip.classList.remove('drar'));
+          return chip;
+        }));
+      dag.addEventListener('dragover', (e) => { e.preventDefault(); dag.classList.add('over'); });
+      dag.addEventListener('dragleave', (e) => { if (!dag.contains(e.relatedTarget)) dag.classList.remove('over'); });
+      dag.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dag.classList.remove('over');
+        const [id, typ] = e.dataTransfer.getData('text/plain').split('|');
+        const falt = typ === 'insp' ? 'inspelning' : typ === 'publ' ? 'publicering' : null;
+        const k = falt && hitta(st.data, id);
+        if (!k || k[falt] === iso) return;
+        andra('Flyttade ' + (typ === 'insp' ? 'inspelningen' : 'publiceringen') + ' av "' + k.titel + '" till ' + kortDatum(iso), (data) => {
+          const x = hitta(data, id);
+          if (x) { x[falt] = iso; x.andrad = new Date().toISOString(); }
+        });
+      });
       rutnat.append(dag);
       d.setDate(d.getDate() + 1);
     }
-    const flytta = (n) => { st.manad = new Date(ar, man + n, 1); rita(); };
+    const flytta = (n) => { st.manad = new Date(ar, man + n, 1); st.valdDag = null; rita(); };
+
+    // Agenda: lista över månadens händelser (visas på mobil, där rutorna är för små för titlar)
+    const iManaden = (iso) => iso && iso.slice(0, 7) === ar + '-' + String(man + 1).padStart(2, '0');
+    const agendaRader = [];
+    for (const k of st.data.kort) {
+      for (const [typ, iso] of [['insp', k.inspelning], ['publ', k.publicering]]) {
+        if (!iManaden(iso)) continue;
+        if (st.valdDag && iso !== st.valdDag) continue;
+        agendaRader.push({ typ, iso, k });
+      }
+    }
+    agendaRader.sort((a, b) => a.iso.localeCompare(b.iso) || a.typ.localeCompare(b.typ));
+    const dagText = (iso) => {
+      const [y, m, dd] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, dd);
+      return VECKODAGAR[(dt.getDay() + 6) % 7] + ' ' + dd + ' ' + MANADER[m - 1].slice(0, 3);
+    };
+    const agenda = h('section', { class: 'agenda' },
+      h('div', { class: 'agenda-huvud' },
+        h('h3', {}, st.valdDag ? dagText(st.valdDag) : 'Allt i ' + MANADER[man]),
+        st.valdDag ? h('button', { class: 'lank', onclick: () => { st.valdDag = null; rita(); } }, 'Visa hela månaden') : null),
+      agendaRader.length ? h('ul', { class: 'agenda-lista' }, agendaRader.map(({ typ, iso, k }) =>
+        h('li', {}, h('button', { class: 'agenda-rad', onclick: () => oppnaKort(k.id) },
+          h('span', { class: 'agenda-datum' }, dagText(iso)),
+          h('span', { class: 'agenda-typ typ-' + typ }, typ === 'insp' ? 'Inspelning' : 'Publicering'),
+          h('span', { class: 'agenda-titel' }, k.titel || 'Utan titel')))))
+        : h('p', { class: 'tom' }, st.valdDag ? 'Inget planerat den här dagen.' : 'Inget planerat den här månaden.'));
     const odaterade = st.data.kort.filter((k) => !k.inspelning && !k.publicering && k.status !== 'publicerad');
     return h('div', { class: 'kalender' },
       h('div', { class: 'kal-huvud' },
@@ -360,6 +427,7 @@
           h('button', { class: 'lank kal-export', title: 'Ladda ner alla inspelningar och publiceringar som en kalenderfil',
             onclick: () => laddaNerIcs(allaHandelser(), filnamnFor(KUND + '-planering')) }, 'Alla till kalender (.ics)'))),
       rutnat,
+      agenda,
       odaterade.length ? h('div', { class: 'odaterade' },
         h('h3', {}, 'Utan datum (' + odaterade.length + ')'),
         h('div', { class: 'odaterade-lista' }, odaterade.map((k) =>
@@ -463,6 +531,72 @@
 
     const falt = (etikett, el) => h('label', { class: 'falt' }, h('span', {}, etikett), el);
 
+    // Publicerat inlägg: länk och statistik per plattform
+    const statFalt = {};
+    const lankFalt = {};
+    const statBlock = PLATTFORMAR.map((pl) => {
+      const tidigare = (k.statistik || {})[pl.id] || {};
+      lankFalt[pl.id] = h('input', { type: 'url', value: (k.inlagg || {})[pl.id] || '', placeholder: 'Länk till inlägget på ' + pl.namn });
+      statFalt[pl.id] = {};
+      const rutor = pl.matt.map(([nyckel, namn]) => {
+        const el = h('input', { type: 'number', min: '0', inputmode: 'numeric', value: tidigare[nyckel] ?? '' });
+        statFalt[pl.id][nyckel] = el;
+        return h('label', { class: 'stat-falt' }, h('span', {}, namn), el);
+      });
+      return h('div', { class: 'plattform' },
+        h('h4', {}, pl.namn,
+          tidigare.uppdaterad ? h('span', { class: 'stat-kalla' }, (tidigare.kalla === 'automatisk' ? 'Hämtad ' : 'Ifylld ') + kortDatum(tidigare.uppdaterad)) : null),
+        lankFalt[pl.id],
+        h('div', { class: 'stat-rutor' }, rutor));
+    });
+    const harPublicerat = () => f.status.value === 'publicerad' || Object.keys(k.inlagg || {}).length || Object.keys(k.statistik || {}).length;
+    const publiceratSektion = h('section', { class: 'publicerat' },
+      h('h3', {}, 'Publicerat inlägg'),
+      h('p', { class: 'publicerat-intro' }, 'Klistra in länkarna. Siffrorna hämtas automatiskt varje vecka när kontona är kopplade, men kan också fyllas i för hand.'),
+      statBlock);
+    const visaPublicerat = () => { publiceratSektion.hidden = !harPublicerat(); };
+    f.status.addEventListener('change', visaPublicerat);
+    visaPublicerat();
+
+    function lasVarden() {
+      const inlagg = {};
+      const statistik = {};
+      for (const pl of PLATTFORMAR) {
+        const url = lankFalt[pl.id].value.trim();
+        if (url) inlagg[pl.id] = url;
+        const tal = {};
+        for (const [nyckel] of pl.matt) {
+          const v = statFalt[pl.id][nyckel].value;
+          if (v !== '' && !Number.isNaN(Number(v))) tal[nyckel] = Math.max(0, Math.round(Number(v)));
+        }
+        if (!Object.keys(tal).length) continue;
+        const tidigare = (k.statistik || {})[pl.id] || {};
+        const tidigareTal = {};
+        for (const [nyckel] of pl.matt) if (tidigare[nyckel] != null) tidigareTal[nyckel] = tidigare[nyckel];
+        statistik[pl.id] = JSON.stringify(tal) === JSON.stringify(tidigareTal)
+          ? { ...tidigare }
+          : { ...tal, uppdaterad: idag(), kalla: 'manuell' };
+      }
+      return {
+        titel: f.titel.value.trim(),
+        beskrivning: f.beskrivning.value.trim(),
+        status: f.status.value,
+        inspelning: f.inspelning.value,
+        publicering: f.publicering.value,
+        ansvarig: f.ansvarig.value,
+        kanaler: kanalRutor.filter((r) => r.cb.checked).map((r) => r.kn),
+        inlagg,
+        statistik,
+      };
+    }
+    const tomtVarde = (v) => (Array.isArray(v) ? [] : v && typeof v === 'object' ? {} : '');
+    const startVarden = JSON.stringify(lasVarden());
+    const forsokStang = () => {
+      if (JSON.stringify(lasVarden()) !== startVarden &&
+        !window.confirm('Du har ändringar som inte är sparade. Vill du stänga utan att spara?')) return;
+      stangModal(bakgrund);
+    };
+
     let taBortTimer = null;
     const taBortKnapp = befintligt ? h('button', { type: 'button', class: 'knapp-ta-bort', onclick: () => {
       if (!taBortKnapp.classList.contains('bekrafta')) {
@@ -478,15 +612,7 @@
 
     const form = h('form', { class: 'modal-form', onsubmit: (e) => {
       e.preventDefault();
-      const varden = {
-        titel: f.titel.value.trim(),
-        beskrivning: f.beskrivning.value.trim(),
-        status: f.status.value,
-        inspelning: f.inspelning.value,
-        publicering: f.publicering.value,
-        ansvarig: f.ansvarig.value,
-        kanaler: kanalRutor.filter((r) => r.cb.checked).map((r) => r.kn),
-      };
+      const varden = lasVarden();
       if (!varden.titel) { f.titel.focus(); return; }
       const nu = new Date().toISOString();
       if (!befintligt) {
@@ -495,12 +621,14 @@
       } else {
         const andringar = {};
         for (const [nyckel, v] of Object.entries(varden)) {
-          if (JSON.stringify(v) !== JSON.stringify(befintligt[nyckel] ?? (Array.isArray(v) ? [] : ''))) andringar[nyckel] = v;
+          if (JSON.stringify(v) !== JSON.stringify(befintligt[nyckel] ?? tomtVarde(v))) andringar[nyckel] = v;
         }
         if (Object.keys(andringar).length) {
           const text = andringar.status && Object.keys(andringar).length === 1
             ? 'Flyttade "' + varden.titel + '" till ' + statusNamn(andringar.status)
-            : 'Ändrade "' + varden.titel + '"';
+            : Object.keys(andringar).every((n) => n === 'inlagg' || n === 'statistik')
+              ? 'Uppdaterade statistik för "' + varden.titel + '"'
+              : 'Ändrade "' + varden.titel + '"';
           andra(text, (d) => { const x = hitta(d, id); if (x) Object.assign(x, structuredClone(andringar), { andrad: nu }); });
         }
       }
@@ -508,15 +636,16 @@
     } },
       h('div', { class: 'modal-huvud' },
         h('h2', {}, befintligt ? 'Redigera' : 'Ny idé'),
-        h('button', { type: 'button', class: 'stang', 'aria-label': 'Stäng', onclick: () => stangModal(bakgrund) }, '×')),
+        h('button', { type: 'button', class: 'stang', 'aria-label': 'Stäng', onclick: forsokStang }, '×')),
       falt('Titel', f.titel),
       falt('Idé och beskrivning', f.beskrivning),
       h('div', { class: 'falt-rad' }, falt('Status', f.status), falt('Ansvarig', f.ansvarig)),
       h('div', { class: 'falt-rad' }, falt('Inspelning', f.inspelning), falt('Publicering', f.publicering)),
       h('div', { class: 'falt' }, h('span', {}, 'Kanaler'), h('div', { class: 'checkar' }, kanalRutor.map((r) => r.el))),
+      publiceratSektion,
       h('div', { class: 'modal-knappar' },
         h('span', { class: 'flex' }),
-        h('button', { type: 'button', class: 'knapp', onclick: () => stangModal(bakgrund) }, 'Avbryt'),
+        h('button', { type: 'button', class: 'knapp', onclick: forsokStang }, 'Avbryt'),
         h('button', { type: 'submit', class: 'knapp knapp-svart' }, befintligt ? 'Spara' : 'Lägg till')));
 
     const modal = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true' }, form);
@@ -529,8 +658,8 @@
         befintligt.andrad && befintligt.andrad !== befintligt.skapad ? ' · Ändrad ' + tidText(befintligt.andrad) : ''));
     }
     if (taBortKnapp) modal.append(h('div', { class: 'ta-bort-sektion' }, taBortKnapp));
-    const bakgrund = h('div', { class: 'bakgrund', onmousedown: (e) => { if (e.target === bakgrund) stangModal(bakgrund); } }, modal);
-    bakgrund._esc = (e) => { if (e.key === 'Escape') stangModal(bakgrund); };
+    const bakgrund = h('div', { class: 'bakgrund', onmousedown: (e) => { if (e.target === bakgrund) forsokStang(); } }, modal);
+    bakgrund._esc = (e) => { if (e.key === 'Escape') forsokStang(); };
     document.addEventListener('keydown', bakgrund._esc);
     document.body.append(bakgrund);
     if (!befintligt) f.titel.focus();
