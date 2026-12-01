@@ -5,6 +5,8 @@
   --dov: #6b6b6b;
   --linje: #e2e0db;
   --svart: #161616;
+  --accent: #161616;
+  --accent-hover: #333;
   --fara: #b3261e;
   --insp: #2f6fde;
   --publ: #1f8a4c;
@@ -25,7 +27,10 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .login-overrubrik, .overrubrik { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; color: var(--dov); margin: 0; }
 .login-kort label { font-size: 13px; color: var(--dov); }
 .login-kort input { padding: 11px 12px; border: 1px solid var(--linje); border-radius: 8px; background: #fff; }
-.login-kort button { margin-top: 8px; padding: 12px; border: 0; border-radius: 8px; background: var(--svart); color: #fff; font-weight: 600; cursor: pointer; }
+.login-kort button { margin-top: 8px; padding: 12px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+.login-logga { display: block; max-width: 180px; max-height: 72px; margin: 0 0 14px; object-fit: contain; }
+.topp-titel { display: flex; align-items: center; gap: 12px; }
+.topp-logga { display: block; height: 40px; width: auto; max-width: 140px; object-fit: contain; }
 .login-fel { color: var(--fara); font-size: 14px; margin: 0; }
 .login-fot { font-size: 12px; color: var(--dov); text-align: center; margin: 14px 0 0; }
 
@@ -42,8 +47,8 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .lank:hover { color: var(--text); }
 .knapp { border: 1px solid var(--linje); background: var(--yta); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; }
 .knapp:hover { border-color: #c9c6bf; }
-.knapp-svart { background: var(--svart); border-color: var(--svart); color: #fff; font-weight: 600; }
-.knapp-svart:hover { background: #333; }
+.knapp-svart { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.knapp-svart:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .knapp-fara { color: var(--fara); border-color: #e9c4c1; }
 
 .yta { padding: 20px 24px 40px; }
@@ -90,7 +95,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .kal-dag.utanfor { background: #faf9f7; }
 .kal-dag.utanfor .kal-nr { color: #b5b2ab; }
 .kal-nr { font-size: 13px; color: var(--dov); align-self: flex-start; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; }
-.kal-dag.idag .kal-nr { background: var(--svart); color: #fff; }
+.kal-dag.idag .kal-nr { background: var(--accent); color: #fff; }
 .kal-chip { display: block; width: 100%; text-align: left; border: 0; border-left: 3px solid var(--dov); background: #f3f2ee; border-radius: 5px; padding: 3px 6px; font-size: 12px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kal-chip b { font-weight: 600; }
 .chip-insp { border-left-color: var(--insp); background: #edf3fd; }

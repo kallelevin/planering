@@ -45,7 +45,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['losenord'])) {
 }
 
 $namn = (string) ($kund['namn'] ?? $slug);
-$version = '13';
+$version = '14';
+
+// Valfritt kundtema: tema.css och logga.(svg|png|webp|jpg) i kundens mapp
+$kundMapp = __DIR__ . '/' . $slug;
+$temaCss = is_file($kundMapp . '/tema.css') ? $bas . 'tema.css?v=' . filemtime($kundMapp . '/tema.css') : '';
+$logga = '';
+foreach (['svg', 'png', 'webp', 'jpg'] as $ext) {
+    if (is_file($kundMapp . '/logga.' . $ext)) { $logga = $bas . 'logga.' . $ext . '?v=' . filemtime($kundMapp . '/logga.' . $ext); break; }
+}
 ?><!doctype html>
 <html lang="sv">
 <head>
@@ -54,11 +62,13 @@ $version = '13';
 <meta name="robots" content="noindex, nofollow">
 <title><?= $h($namn) ?> · Planering</title>
 <link rel="stylesheet" href="/planering/assets/app.css?v=<?= $version ?>">
+<?php if ($temaCss): ?><link rel="stylesheet" href="<?= $h($temaCss) ?>"><?php endif; ?>
 </head>
-<body>
+<body class="<?= $temaCss ? 'har-tema' : '' ?>">
 <?php if (!planering_inloggad($slug)): ?>
   <main class="login">
     <form method="post" class="login-kort" autocomplete="on">
+      <?php if ($logga): ?><img class="login-logga" src="<?= $h($logga) ?>" alt="<?= $h($namn) ?>"><?php endif; ?>
       <p class="login-overrubrik">Planering</p>
       <h1><?= $h($namn) ?></h1>
       <label for="losenord">Lösenord</label>
@@ -73,6 +83,7 @@ $version = '13';
        data-api="/planering/api.php?kund=<?= $h(rawurlencode($slug)) ?>"
        data-kund="<?= $h($namn) ?>"
        data-slug="<?= $h($slug) ?>"
+       data-logga="<?= $h($logga) ?>"
        data-logga-ut="<?= $h($bas) ?>?logga-ut=1"></div>
   <script src="/planering/assets/app.js?v=<?= $version ?>"></script>
 <?php endif; ?>

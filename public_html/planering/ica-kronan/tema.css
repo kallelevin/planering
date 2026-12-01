@@ -1,0 +1,25 @@
+/* ICA Kronan: ICA-röd med vitt */
+:root {
+  --accent: #e3000b;
+  --accent-hover: #c20009;
+  --bg: #f7f4f2;
+}
+
+/* inloggning */
+body.har-tema .login { background: #e3000b; }
+body.har-tema .login-kort { border: 0; box-shadow: 0 12px 40px rgba(0, 0, 0, .18); }
+body.har-tema .login-fot { color: #8a8a8a; }
+
+/* toppen: röd list med vit text */
+body.har-tema .topp { background: #e3000b; border-bottom: 0; color: #fff; backdrop-filter: none; }
+body.har-tema .topp .overrubrik { color: rgba(255, 255, 255, .8); }
+body.har-tema .topp-logga { background: #fff; border-radius: 8px; padding: 5px 8px; height: 42px; }
+body.har-tema .flikar { background: rgba(0, 0, 0, .16); }
+body.har-tema .flik { color: rgba(255, 255, 255, .88); }
+body.har-tema .flik:hover { color: #fff; }
+body.har-tema .flik.aktiv { background: #fff; color: #e3000b; font-weight: 600; box-shadow: none; }
+body.har-tema .topp .lank, body.har-tema .topp .sync { color: #fff; }
+body.har-tema .topp .sync-fel { color: #fff; font-weight: 600; }
+body.har-tema .topp .knapp-svart { background: #fff; border-color: #fff; color: #e3000b; }
+body.har-tema .topp .knapp-svart:hover { background: #ffe9ea; border-color: #ffe9ea; }
+body.har-tema .topp .badge { background: #e3000b; color: #fff; }

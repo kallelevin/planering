@@ -245,8 +245,10 @@
   const nyIdeKnapp = h('button', { class: 'knapp knapp-svart', onclick: () => oppnaNyIde() }, '+ Ny idé', forslagBadge);
   const huvud = h('header', { class: 'topp' },
     h('div', { class: 'topp-titel' },
-      h('span', { class: 'overrubrik' }, 'Planering'),
-      h('h1', {}, KUND)),
+      rot.dataset.logga ? h('img', { class: 'topp-logga', src: rot.dataset.logga, alt: '' }) : null,
+      h('div', {},
+        h('span', { class: 'overrubrik' }, 'Planering'),
+        h('h1', {}, KUND))),
     h('nav', { class: 'flikar' }, vyKnappar.tavla, vyKnappar.kalender, vyKnappar.statistik),
     h('div', { class: 'topp-hoger' },
       statusEl,
