@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['losenord'])) {
 }
 
 $namn = (string) ($kund['namn'] ?? $slug);
-$version = '18';
+$version = '19';
 
 // Valfritt kundtema: tema.css och logga.(svg|png|webp|jpg) i kundens mapp
 $kundMapp = __DIR__ . '/' . $slug;

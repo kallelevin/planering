@@ -288,7 +288,16 @@
     const tavla = h('div', { class: 'tavla' });
     for (const s of STATUSAR) {
       const kort = st.data.kort.filter((k) => (k.status || 'ide') === s.id && !arTidigare(k)).sort(sortera);
-      const lista = h('div', { class: 'kol-lista' }, kort.map((k) => ritaKortRad(k)));
+      // Idé-kolumnen: visa idéer utan datum och de närmaste 6 veckorna, resten bakom en knapp
+      const grans = plusDagar(idag(), 42);
+      const forsta = (k) => [k.inspelning, k.publicering].filter(Boolean).sort()[0] || '';
+      const senare = s.id === 'ide' ? kort.filter((k) => forsta(k) > grans) : [];
+      const synliga = st.visaSenareIdeer ? kort : kort.filter((k) => !senare.includes(k));
+      const lista = h('div', { class: 'kol-lista' }, synliga.map((k) => ritaKortRad(k)));
+      if (senare.length) {
+        lista.append(h('button', { type: 'button', class: 'knapp knapp-bred kol-fler', onclick: () => { st.visaSenareIdeer = !st.visaSenareIdeer; rita(); } },
+          st.visaSenareIdeer ? 'Dölj senare idéer' : 'Visa ' + senare.length + ' senare idéer (efter ' + kortDatum(grans) + ')'));
+      }
       if (!kort.length) lista.append(h('p', { class: 'tom' }, s.id === 'ide' ? 'Inga idéer än. Lägg till en!' : 'Dra hit ett kort'));
       const kol = h('section', { class: 'kol kol-' + s.id },
         h('header', { class: 'kol-huvud' },
