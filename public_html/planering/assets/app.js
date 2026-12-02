@@ -9,12 +9,12 @@
   const SLUG = rot.dataset.slug;
 
   const STATUSAR = [
-    { id: 'ide', namn: 'Idé' },
-    { id: 'planerad', namn: 'Planerad' },
-    { id: 'inspelad', namn: 'Inspelad' },
-    { id: 'redigeras', namn: 'Redigeras' },
-    { id: 'klar', namn: 'Klar att publicera' },
-    { id: 'publicerad', namn: 'Publicerad' },
+    { id: 'ide', namn: 'Idé', farg: '#d6428f' },
+    { id: 'planerad', namn: 'Planerad', farg: '#2f6fde' },
+    { id: 'inspelad', namn: 'Inspelad', farg: '#7b4fd0' },
+    { id: 'redigeras', namn: 'Redigeras', farg: '#d9822b' },
+    { id: 'klar', namn: 'Klar att publicera', farg: '#0f9488' },
+    { id: 'publicerad', namn: 'Publicerad', farg: '#1f8a4c' },
   ];
   const KANALER = ['Instagram', 'Facebook', 'TikTok'];
   const PLATTFORMAR = [
@@ -131,6 +131,8 @@
   }
 
   const hitta = (data, id) => data.kort.find((k) => k.id === id);
+  const statusLegend = () => h('span', { class: 'status-legend' },
+    STATUSAR.map((s) => h('span', { class: 'status-' + s.id }, h('i', { class: 'prick prick-status' }), s.namn)));
   const statusNamn = (id) => (STATUSAR.find((s) => s.id === id) || STATUSAR[0]).namn;
 
   /* ---------- tillstånd ---------- */
@@ -300,7 +302,8 @@
       }
       if (!kort.length) lista.append(h('p', { class: 'tom' }, s.id === 'ide' ? 'Inga idéer än. Lägg till en!' : 'Dra hit ett kort'));
       const kol = h('section', { class: 'kol kol-' + s.id },
-        h('header', { class: 'kol-huvud' },
+        h('header', { class: 'kol-huvud status-' + s.id },
+          h('i', { class: 'prick prick-status' }),
           h('h2', {}, s.namn),
           h('span', { class: 'antal' }, kort.length),
           s.id === 'ide' ? h('button', { class: 'kol-plus', title: 'Ny idé', onclick: () => oppnaNyIde() }, '+') : null),
@@ -339,7 +342,7 @@
 
   function ritaKortRad(k, visaStatus) {
     const antal = (k.kommentarer || []).length;
-    const el = h('article', { class: 'kort', draggable: 'true', tabindex: '0', onclick: () => oppnaKort(k.id),
+    const el = h('article', { class: 'kort status-' + (k.status || 'ide'), draggable: 'true', tabindex: '0', onclick: () => oppnaKort(k.id),
       onkeydown: (e) => { if (e.key === 'Enter') oppnaKort(k.id); } },
       h('h3', {}, k.titel || 'Utan titel'),
       (k.inspelning || k.publicering) ? h('p', { class: 'kort-datum' },
@@ -427,9 +430,9 @@
         h('h3', {}, st.valdDag ? dagText(st.valdDag) : 'Allt i ' + MANADER[man]),
         st.valdDag ? h('button', { class: 'lank', onclick: () => { st.valdDag = null; rita(); } }, 'Visa hela månaden') : null),
       agendaRader.length ? h('ul', { class: 'agenda-lista' }, agendaRader.map(({ typ, iso, k }) =>
-        h('li', {}, h('button', { class: 'agenda-rad', onclick: () => oppnaKort(k.id) },
+        h('li', {}, h('button', { class: 'agenda-rad status-' + (k.status || 'ide'), onclick: () => oppnaKort(k.id) },
           h('span', { class: 'agenda-datum' }, dagText(iso)),
-          h('span', { class: 'agenda-typ typ-' + typ }, typ === 'insp' ? 'Inspelning' : 'Publicering'),
+          h('span', { class: 'agenda-typ typ-' + typ }, (typ === 'insp' ? 'Inspelning' : 'Publicering') + ' · ' + statusNamn(k.status)),
           h('span', { class: 'agenda-titel' }, k.titel || 'Utan titel')))))
         : h('p', { class: 'tom' }, st.valdDag ? 'Inget planerat den här dagen.' : 'Inget planerat den här månaden.'));
     const odaterade = st.data.kort.filter((k) => !k.inspelning && !k.publicering && k.status !== 'publicerad');
@@ -439,7 +442,7 @@
         h('h2', {}, MANADER[man][0].toUpperCase() + MANADER[man].slice(1) + ' ' + ar),
         h('button', { class: 'knapp', onclick: () => flytta(1), 'aria-label': 'Nästa månad' }, '›'),
         h('button', { class: 'lank', onclick: () => { const n = new Date(); st.manad = new Date(n.getFullYear(), n.getMonth(), 1); rita(); } }, 'Idag'),
-        h('span', { class: 'kal-forklaring' }, h('i', { class: 'prick prick-insp' }), 'Inspelning', h('i', { class: 'prick prick-publ' }), 'Publicering',
+        h('span', { class: 'kal-forklaring' }, statusLegend(), h('span', { class: 'kal-typer' }, h('b', {}, 'Insp'), ' inspelning, ', h('b', {}, 'Publ'), ' publicering'),
           h('button', { class: 'lank kal-export', title: 'Ladda ner alla inspelningar och publiceringar som en kalenderfil',
             onclick: () => laddaNerIcs(allaHandelser(), filnamnFor(KUND + '-planering')) }, 'Alla till kalender (.ics)'))),
       rutnat,
@@ -447,7 +450,7 @@
       odaterade.length ? h('div', { class: 'odaterade' },
         h('h3', {}, 'Utan datum (' + odaterade.length + ')'),
         h('div', { class: 'odaterade-lista' }, odaterade.map((k) =>
-          h('button', { class: 'kal-chip', onclick: () => oppnaKort(k.id) }, k.titel || 'Utan titel')))) : null);
+          h('button', { class: 'kal-chip status-' + (k.status || 'ide'), onclick: () => oppnaKort(k.id) }, k.titel || 'Utan titel')))) : null);
   }
 
   /* ---------- statistik ---------- */

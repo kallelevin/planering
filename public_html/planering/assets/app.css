@@ -84,7 +84,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 /* ---------- kalender ---------- */
 .kal-huvud { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
 .kal-huvud h2 { font-size: 20px; min-width: 180px; text-align: center; }
-.kal-forklaring { margin-left: auto; font-size: 13px; color: var(--dov); display: flex; align-items: center; gap: 6px; }
+.kal-forklaring { margin-left: auto; font-size: 13px; color: var(--dov); display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; justify-content: flex-end; }
 .prick { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-left: 8px; }
 .prick-insp { background: var(--insp); }
 .prick-publ { background: var(--publ); }
@@ -99,8 +99,22 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .kal-dag.idag .kal-nr { background: var(--accent); color: #fff; }
 .kal-chip { display: block; width: 100%; text-align: left; border: 0; border-left: 3px solid var(--dov); background: #f3f2ee; border-radius: 5px; padding: 3px 6px; font-size: 12px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kal-chip b { font-weight: 600; }
-.chip-insp { border-left-color: var(--insp); background: #edf3fd; }
-.chip-publ { border-left-color: var(--publ); background: #ebf6ef; }
+/* statusfärger: kanten och pricken visar status */
+.status-ide { --st: #d6428f; --st-bg: #fcebf4; }
+.status-planerad { --st: #2f6fde; --st-bg: #eaf1fd; }
+.status-inspelad { --st: #7b4fd0; --st-bg: #f1ecfb; }
+.status-redigeras { --st: #d9822b; --st-bg: #fdf2e6; }
+.status-klar { --st: #0f9488; --st-bg: #e4f5f3; }
+.status-publicerad { --st: #1f8a4c; --st-bg: #e7f4ec; }
+.kal-chip[class*="status-"] { border-left-color: var(--st); background: var(--st-bg); }
+.kort[class*="status-"] { border-left: 4px solid var(--st); }
+.agenda-rad[class*="status-"] { border-left: 4px solid var(--st); }
+.prick-status { background: var(--st); margin-left: 0; }
+.kol-huvud .prick-status { width: 10px; height: 10px; }
+.status-legend { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
+.status-legend > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.kal-typer { white-space: nowrap; margin-left: 6px; }
+.kal-typer b { font-weight: 600; color: var(--text); }
 .kal-chip.status-publicerad { opacity: .6; }
 .odaterade { margin-top: 20px; }
 .odaterade h3 { font-size: 14px; margin-bottom: 8px; }
@@ -172,8 +186,7 @@ a.knapp { text-decoration: none; color: var(--text); display: inline-block; }
 .agenda-rad { display: grid; grid-template-columns: 74px 1fr; gap: 2px 10px; width: 100%; text-align: left; border: 0; background: none; padding: 11px 12px; cursor: pointer; }
 .agenda-datum { grid-row: span 2; font-size: 13px; color: var(--dov); padding-top: 1px; }
 .agenda-typ { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
-.agenda-typ.typ-insp { color: var(--insp); }
-.agenda-typ.typ-publ { color: var(--publ); }
+.agenda-rad[class*="status-"] .agenda-typ { color: var(--st); }
 .agenda-titel { font-size: 14.5px; font-weight: 500; }
 .kal-dag.over { outline: 2px dashed #b8b4aa; outline-offset: -3px; background: #f7f6f2; }
 .kal-chip.drar { opacity: .4; }
