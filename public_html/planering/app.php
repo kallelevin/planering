@@ -45,7 +45,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['losenord'])) {
 }
 
 $namn = (string) ($kund['namn'] ?? $slug);
-$version = '21';
+$version = '22';
+$verktyg = 'PlanICA';
 
 // Valfritt kundtema: tema.css och logga.(svg|png|webp|jpg) i kundens mapp
 $kundMapp = __DIR__ . '/' . $slug;
@@ -60,7 +61,7 @@ foreach (['svg', 'png', 'webp', 'jpg'] as $ext) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title><?= $h($namn) ?> · Planering</title>
+<title><?= $h($verktyg) ?> · <?= $h($namn) ?></title>
 <link rel="stylesheet" href="/planering/assets/app.css?v=<?= $version ?>">
 <?php if ($temaCss): ?><link rel="stylesheet" href="<?= $h($temaCss) ?>"><?php endif; ?>
 </head>
@@ -69,8 +70,8 @@ foreach (['svg', 'png', 'webp', 'jpg'] as $ext) {
   <main class="login">
     <form method="post" class="login-kort" autocomplete="on">
       <?php if ($logga): ?><img class="login-logga" src="<?= $h($logga) ?>" alt="<?= $h($namn) ?>"><?php endif; ?>
-      <p class="login-overrubrik">Planering</p>
-      <h1><?= $h($namn) ?></h1>
+      <p class="login-overrubrik"><?= $h($namn) ?></p>
+      <h1 class="verktygsnamn">Plan<span>ICA</span></h1>
       <label for="losenord">Lösenord</label>
       <input id="losenord" name="losenord" type="password" required autofocus autocomplete="current-password">
       <?php if ($fel): ?><p class="login-fel"><?= $h($fel) ?></p><?php endif; ?>
@@ -82,6 +83,7 @@ foreach (['svg', 'png', 'webp', 'jpg'] as $ext) {
   <div id="app"
        data-api="/planering/api.php?kund=<?= $h(rawurlencode($slug)) ?>"
        data-kund="<?= $h($namn) ?>"
+       data-verktyg="<?= $h($verktyg) ?>"
        data-slug="<?= $h($slug) ?>"
        data-logga="<?= $h($logga) ?>"
        data-logga-ut="<?= $h($bas) ?>?logga-ut=1"></div>
