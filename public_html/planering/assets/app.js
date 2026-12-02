@@ -1030,7 +1030,7 @@
       const bakgrund = h('div', { class: 'bakgrund' },
         h('div', { class: 'modal modal-liten' },
           h('h2', {}, 'Vem är du?'),
-          h('p', {}, 'Ditt namn visas på kommentarer och i historiken. Själva planeringen sparas alltid på GitHub. Det är bara namnvalet som kommer ihåg här i webbläsaren, så att du slipper välja varje gång.'),
+          h('p', {}, 'Ditt namn visas på kommentarer och ändringar. Du behöver bara välja en gång på den här enheten.'),
           h('div', { class: 'jag-val' },
             h('button', { class: 'knapp knapp-svart', onclick: () => val('Kalle') }, 'Kalle'),
             h('button', { class: 'knapp knapp-svart', onclick: () => val(KUND) }, KUND))));
