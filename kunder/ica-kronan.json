@@ -5,7 +5,7 @@
             "id": "1a231d24db6dwj7f",
             "titel": "Filma blommor",
             "beskrivning": "",
-            "status": "inspelad",
+            "status": "publicering",
             "inspelning": "2026-09-08",
             "publicering": "",
             "ansvarig": "Kalle",
@@ -22,7 +22,7 @@
             "id": "1a231d24db8pnp6x",
             "titel": "Inspelning 22 sep",
             "beskrivning": "Mötet hette bara \"Filma\" i kalendern. Fyll i vad som filmades.",
-            "status": "inspelad",
+            "status": "publicering",
             "inspelning": "2026-09-22",
             "publicering": "",
             "ansvarig": "Kalle",
@@ -39,7 +39,7 @@
             "id": "1a231d24dbad3p7o",
             "titel": "Planering och filmning",
             "beskrivning": "",
-            "status": "inspelad",
+            "status": "publicering",
             "inspelning": "2026-10-06",
             "publicering": "",
             "ansvarig": "Kalle",
@@ -56,7 +56,7 @@
             "id": "1a231d24dbcnqqor",
             "titel": "Superdag v44",
             "beskrivning": "Superdag vecka 44 (26 okt–1 nov).",
-            "status": "inspelad",
+            "status": "publicering",
             "inspelning": "2026-10-08",
             "publicering": "",
             "ansvarig": "Kalle",
@@ -73,7 +73,7 @@
             "id": "1a231d24dbeuaac1",
             "titel": "Superdag",
             "beskrivning": "",
-            "status": "inspelad",
+            "status": "publicering",
             "inspelning": "2026-11-17",
             "publicering": "",
             "ansvarig": "Kalle",
@@ -90,7 +90,7 @@
             "id": "1a231d24dc1mqcpi",
             "titel": "Jultallrikens dag",
             "beskrivning": "Jultallrikens dag är 18 december.",
-            "status": "inspelad",
+            "status": "publicering",
             "inspelning": "2026-12-03",
             "publicering": "2026-12-10",
             "ansvarig": "Kalle",
@@ -107,7 +107,7 @@
             "id": "1a231d24dc36les2",
             "titel": "Nordens Ark: intervju och Mellerudskanin",
             "beskrivning": "Frågor till Nordens Ark:\n- Berätta om Nordens Ark, vad gör ni för skillnad?\n- Hur ser en arbetsdag ut för er här på Nordens Ark när det inte är säsong?\n- Hur kommer Nordens Ark att utvecklas, har ni nåt spännande på gång?\n- Vilka är era utmaningar?\n\nNA berättar om utmaningar och säger att de behöver sponsring och samarbeten med näringsliv, bland annat genom fodervärdsprogram, klipp till kanin.\n\nOm Mellerudskaninen:\n- Varför heter den Mellerudskanin?\n- Hur upptäcktes den och stämmer det att rasen nästan försvann?\n- Vilka är de största hoten mot Mellerudskanin idag?\n- Vad bidrar den med i det vilda?\n- Varför är kanin ett så populärt husdjur?\n- Om man skaffar kanin, ge mig tre viktiga saker man bör tänka på?",
-            "status": "planerad",
+            "status": "inspelning",
             "inspelning": "2026-12-08",
             "publicering": "2026-12-25",
             "ansvarig": "Kalle",
@@ -124,7 +124,7 @@
             "id": "1a231d24dc5dqmun",
             "titel": "Julhälsning från personalen",
             "beskrivning": "Alla i personalen önskar god jul och gott nytt år.",
-            "status": "planerad",
+            "status": "inspelning",
             "inspelning": "2026-12-17",
             "publicering": "",
             "ansvarig": "Kalle",
@@ -141,7 +141,7 @@
             "id": "1a231d24dc74pbbm",
             "titel": "Seniorrabatt och familjerabatt jan/feb",
             "beskrivning": "10 % rabatt på ett köp under januari/februari. Filmas samma dag som julhälsningen.",
-            "status": "planerad",
+            "status": "inspelning",
             "inspelning": "2026-12-17",
             "publicering": "",
             "ansvarig": "Kalle",
@@ -177,7 +177,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-01-01",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -187,7 +187,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-01-01"
         },
         {
             "id": "mx676xb4nv1ee",
@@ -195,7 +196,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-01-05",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -205,7 +206,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-01-05"
         },
         {
             "id": "mx676xb5ko3vi",
@@ -213,7 +215,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-01-06",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -223,7 +225,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-01-06"
         },
         {
             "id": "mx676xb6xwx8b",
@@ -231,7 +234,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-01-10",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -241,7 +244,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-01-10"
         },
         {
             "id": "mx676xb7wj8ej",
@@ -249,7 +253,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.\n\nVecka 2: vi lyfter Barndiabetesfondens viktiga arbete i våra kanaler.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-01-11",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -259,7 +263,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-01-11"
         },
         {
             "id": "mx676xb8k9dyj",
@@ -267,7 +272,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.\n\nUnder vecka 2 till 4 är det dags för Fyndveckor Stammis, årets största priskampanj, med fasta prispunkter och tydlig stammiskoppling.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-01-11",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -277,7 +282,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-01-11"
         },
         {
             "id": "mx676xb9tanx8",
@@ -285,7 +291,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-01-11",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -295,7 +301,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-01-11"
         },
         {
             "id": "mx676xba7aauj",
@@ -303,7 +310,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-01-13",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -313,7 +320,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-01-13"
         },
         {
             "id": "mx676xbbz4b5u",
@@ -321,7 +329,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-01-15",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -331,7 +339,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-01-15"
         },
         {
             "id": "mx676xbcip55r",
@@ -339,7 +348,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.\n\nKopplat till appen.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-01-18",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -349,7 +358,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-01-18"
         },
         {
             "id": "mx676xbdcg88x",
@@ -357,7 +367,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-01-19",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -367,7 +377,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-01-19"
         },
         {
             "id": "mx676xbeyn4gp",
@@ -375,7 +386,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.\n\nErbjudandet lyfts i sociala medier och som skylt i skyltpaketet.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-01-22",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -385,7 +396,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-01-22"
         },
         {
             "id": "mx676xbfaxniz",
@@ -393,7 +405,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-01-25",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -403,7 +415,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-01-25"
         },
         {
             "id": "mx676xbgedjva",
@@ -411,7 +424,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-01-29",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -421,7 +434,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-01-29"
         },
         {
             "id": "mx676xbhrhezp",
@@ -429,7 +443,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-01",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -439,7 +453,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-01"
         },
         {
             "id": "mx676xbihtfno",
@@ -447,7 +462,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-01",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -457,7 +472,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-01"
         },
         {
             "id": "mx676xbjb4zjm",
@@ -465,7 +481,7 @@
             "beskrivning": "ICA gemensamt tema. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-01",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -475,7 +491,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-01"
         },
         {
             "id": "mx676xbkxpda2",
@@ -483,7 +500,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.\n\nErbjudandet lyfts i sociala medier och som skylt i skyltpaketet.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-03",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -493,7 +510,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-03"
         },
         {
             "id": "mx676xbl5a5dt",
@@ -501,7 +519,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-03",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -511,7 +529,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-03"
         },
         {
             "id": "mx676xbmc7bxp",
@@ -519,7 +538,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-05",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -529,7 +548,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-05"
         },
         {
             "id": "mx676xbnpr1ax",
@@ -537,7 +557,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-06",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -547,7 +567,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-06"
         },
         {
             "id": "mx676xbou33kj",
@@ -555,7 +576,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-06",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -565,7 +586,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-06"
         },
         {
             "id": "mx676xbpxg7px",
@@ -573,7 +595,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-08",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -583,7 +605,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-08"
         },
         {
             "id": "mx676xbqhabe4",
@@ -591,7 +614,7 @@
             "beskrivning": "ICA gemensamt tema. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-08",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -601,7 +624,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-08"
         },
         {
             "id": "mx676xbru4898",
@@ -609,7 +633,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-08",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -619,7 +643,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-08"
         },
         {
             "id": "mx676xbsn1bip",
@@ -627,7 +652,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-08",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -637,7 +662,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-08"
         },
         {
             "id": "mx676xbt9c25q",
@@ -645,7 +671,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-09",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -655,7 +681,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-09"
         },
         {
             "id": "mx676xbu2yegw",
@@ -663,7 +690,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.\n\nEn utvald vara. Erbjudandet lyfts i sociala medier och som skylt i skyltpaketet.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-12",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -673,7 +700,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-12"
         },
         {
             "id": "mx676xbv8b0jr",
@@ -681,7 +709,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-14",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -691,7 +719,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-14"
         },
         {
             "id": "mx676xbw124tv",
@@ -699,7 +728,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-15",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -709,7 +738,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-15"
         },
         {
             "id": "mx676xbxvphdh",
@@ -717,7 +747,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-15",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -727,7 +757,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-15"
         },
         {
             "id": "mx676xbygvkb9",
@@ -735,7 +766,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-19",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -745,7 +776,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-19"
         },
         {
             "id": "mx676xbzogw5f",
@@ -753,7 +785,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-19",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -763,7 +795,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-19"
         },
         {
             "id": "mx676xc0sqwcy",
@@ -771,7 +804,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-22",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -781,7 +814,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-22"
         },
         {
             "id": "mx676xc1dvk9a",
@@ -789,7 +823,7 @@
             "beskrivning": "ICA gemensamt tema. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-22",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -799,7 +833,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-22"
         },
         {
             "id": "mx676xc2k28tc",
@@ -807,7 +842,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.\n\nEn utvald vara. Erbjudandet lyfts i sociala medier och som skylt i skyltpaketet.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-25",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -817,7 +852,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-25"
         },
         {
             "id": "mx676xc3tmwu2",
@@ -825,7 +861,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-02-25",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -835,7 +871,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-02-25"
         },
         {
             "id": "mx676xc455vnj",
@@ -843,7 +880,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.\n\nVi lyfter Barndiabetesfondens arbete i våra kanaler och har en gemensam insamling. Försäljningsinitiativ.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-01",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -853,7 +890,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-01"
         },
         {
             "id": "mx676xc5jji2o",
@@ -861,7 +899,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-03",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -871,7 +909,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-03"
         },
         {
             "id": "mx676xc63yaa1",
@@ -879,7 +918,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-04",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -889,7 +928,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-04"
         },
         {
             "id": "mx676xc7q9am0",
@@ -897,7 +937,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-04",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -907,7 +947,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-04"
         },
         {
             "id": "mx676xc8nvgw4",
@@ -915,7 +956,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-05",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -925,7 +966,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-05"
         },
         {
             "id": "mx676xc9o4oz1",
@@ -933,7 +975,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-07",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -943,7 +985,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-07"
         },
         {
             "id": "mx676xcandv5h",
@@ -951,7 +994,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-08",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -961,7 +1004,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-08"
         },
         {
             "id": "mx676xcbpvryr",
@@ -969,7 +1013,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-09",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -979,7 +1023,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-09"
         },
         {
             "id": "mx676xcctcswy",
@@ -987,7 +1032,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.\n\nErbjudandet lyfts i sociala medier och som skylt i skyltpaketet.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-10",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -997,7 +1042,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-10"
         },
         {
             "id": "mx676xcdpg0gr",
@@ -1005,7 +1051,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-10",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1015,7 +1061,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-10"
         },
         {
             "id": "mx676xce75zll",
@@ -1023,7 +1070,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-12",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1033,7 +1080,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-12"
         },
         {
             "id": "mx676xcfrf9l7",
@@ -1041,7 +1089,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-13",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1051,7 +1099,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-13"
         },
         {
             "id": "mx676xcghre9h",
@@ -1059,7 +1108,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-15",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1069,7 +1118,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-15"
         },
         {
             "id": "mx676xchqmydx",
@@ -1077,7 +1127,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-19",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1087,7 +1137,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-19"
         },
         {
             "id": "mx676xcilegil",
@@ -1095,7 +1146,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-21",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1105,7 +1156,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-21"
         },
         {
             "id": "mx676xcj3ugul",
@@ -1113,7 +1165,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-23",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1123,7 +1175,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-23"
         },
         {
             "id": "mx676xckh0n2w",
@@ -1131,7 +1184,7 @@
             "beskrivning": "Temadag. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-25",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1141,7 +1194,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-25"
         },
         {
             "id": "mx676xclcwmkw",
@@ -1149,7 +1203,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-25",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1159,7 +1213,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-25"
         },
         {
             "id": "mx676xcmgqzh3",
@@ -1167,7 +1222,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-26",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1177,7 +1232,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-26"
         },
         {
             "id": "mx676xcnt5fmq",
@@ -1185,7 +1241,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-27",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1195,7 +1251,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-27"
         },
         {
             "id": "mx676xcox1t4n",
@@ -1203,7 +1260,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-28",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1213,7 +1270,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-28"
         },
         {
             "id": "mx676xcpa9ub5",
@@ -1221,7 +1279,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s marknadsföringskalender jan till mars 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-29",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1231,7 +1289,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-29"
         },
         {
             "id": "mx676xcq846b3",
@@ -1239,7 +1298,7 @@
             "beskrivning": "ICA gemensamt tema. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-03-29",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1249,7 +1308,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-03-29"
         },
         {
             "id": "mx676xcrblyjv",
@@ -1257,7 +1317,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s marknadsföringskalender jan till mars 2027.\n\nErbjudandet lyfts i sociala medier och som skylt i skyltpaketet.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-04-01",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1267,7 +1327,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-04-01"
         },
         {
             "id": "mx676xcslygre",
@@ -1275,7 +1336,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-04-01",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1285,7 +1346,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-04-01"
         },
         {
             "id": "mx676xct0h4jb",
@@ -1293,7 +1355,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-04-04",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1303,7 +1365,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-04-04"
         },
         {
             "id": "mx676xcupxz05",
@@ -1311,7 +1374,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-04-07",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1321,7 +1384,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-04-07"
         },
         {
             "id": "mx676xcv8vtoj",
@@ -1329,7 +1393,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-04-07",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1339,7 +1403,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-04-07"
         },
         {
             "id": "mx676xcww8inj",
@@ -1347,7 +1412,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-04-10",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1357,7 +1422,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-04-10"
         },
         {
             "id": "mx676xcxnm8pz",
@@ -1365,7 +1431,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-04-14",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1375,7 +1441,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-04-14"
         },
         {
             "id": "mx676xcynba5b",
@@ -1383,7 +1450,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-04-21",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1393,7 +1460,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-04-21"
         },
         {
             "id": "mx676xczo940z",
@@ -1401,7 +1469,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-04-23",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1411,7 +1479,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-04-23"
         },
         {
             "id": "mx676xd0yci6h",
@@ -1419,7 +1488,7 @@
             "beskrivning": "ICA gemensamt tema. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-04-26",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1429,7 +1498,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-04-26"
         },
         {
             "id": "mx676xd1iqydv",
@@ -1437,7 +1507,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-04-30",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1447,7 +1517,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-04-30"
         },
         {
             "id": "mx676xd2ej1la",
@@ -1455,7 +1526,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-04-30",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1465,7 +1536,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-04-30"
         },
         {
             "id": "mx676xd3pito1",
@@ -1473,7 +1545,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-01",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1483,7 +1555,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-01"
         },
         {
             "id": "mx676xd4x8og5",
@@ -1491,7 +1564,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-05",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1501,7 +1574,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-05"
         },
         {
             "id": "mx676xd51gzhb",
@@ -1509,7 +1583,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-06",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1519,7 +1593,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-06"
         },
         {
             "id": "mx676xd6e9qkp",
@@ -1527,7 +1602,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-06",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1537,7 +1612,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-06"
         },
         {
             "id": "mx676xd7rzdh0",
@@ -1545,7 +1621,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-11",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1555,7 +1631,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-11"
         },
         {
             "id": "mx676xd8kraq3",
@@ -1563,7 +1640,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-11",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1573,7 +1650,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-11"
         },
         {
             "id": "mx676xd9xvddt",
@@ -1581,7 +1659,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-15",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1591,7 +1669,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-15"
         },
         {
             "id": "mx676xdajhvhc",
@@ -1599,7 +1678,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-16",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1609,7 +1688,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-16"
         },
         {
             "id": "mx676xdb5ihbd",
@@ -1617,7 +1697,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-16",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1627,7 +1707,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-16"
         },
         {
             "id": "mx676xdcdunye",
@@ -1635,7 +1716,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-19",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1645,7 +1726,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-19"
         },
         {
             "id": "mx676xddhdd9v",
@@ -1653,7 +1735,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-22",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1663,7 +1745,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-22"
         },
         {
             "id": "mx676xde9b5fr",
@@ -1671,7 +1754,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-24",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1681,7 +1764,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-24"
         },
         {
             "id": "mx676xdflgxec",
@@ -1689,7 +1773,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-27",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1699,7 +1783,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-27"
         },
         {
             "id": "mx676xdgjqsrv",
@@ -1707,7 +1792,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-27",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1717,7 +1802,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-27"
         },
         {
             "id": "mx676xdh6pd9u",
@@ -1725,7 +1811,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-28",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1735,7 +1821,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-28"
         },
         {
             "id": "mx676xdi72ium",
@@ -1743,7 +1830,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-28",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1753,7 +1840,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-28"
         },
         {
             "id": "mx676xdjzo12e",
@@ -1761,7 +1849,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-30",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1771,7 +1859,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-30"
         },
         {
             "id": "mx676xdk3qnas",
@@ -1779,7 +1868,7 @@
             "beskrivning": "ICA gemensamt tema. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-31",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1789,7 +1878,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-31"
         },
         {
             "id": "mx676xdlnl0k2",
@@ -1797,7 +1887,7 @@
             "beskrivning": "ICA gemensamt tema. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-31",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1807,7 +1897,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-31"
         },
         {
             "id": "mx676xdmhbqr4",
@@ -1815,7 +1906,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-05-31",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1825,7 +1916,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-05-31"
         },
         {
             "id": "mx676xdng86kc",
@@ -1833,7 +1925,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-06-01",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1843,7 +1935,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-06-01"
         },
         {
             "id": "mx676xdo45da2",
@@ -1851,7 +1944,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s kommunikationsplan 2027.\n\nFredag i vecka 22.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-06-04",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1861,7 +1954,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-06-04"
         },
         {
             "id": "mx676xdpr1ne3",
@@ -1869,7 +1963,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-06-06",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1879,7 +1973,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-06-06"
         },
         {
             "id": "mx676xdq5v9av",
@@ -1887,7 +1982,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-06-06",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1897,7 +1992,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-06-06"
         },
         {
             "id": "mx676xdrpgnqo",
@@ -1905,7 +2001,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-06-07",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1915,7 +2011,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-06-07"
         },
         {
             "id": "mx676xdsxhk75",
@@ -1923,7 +2020,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-06-10",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1933,7 +2030,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-06-10"
         },
         {
             "id": "mx676xdt3eqml",
@@ -1941,7 +2039,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-06-16",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1951,7 +2049,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-06-16"
         },
         {
             "id": "mx676xduudkri",
@@ -1959,7 +2058,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-06-18",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1969,7 +2068,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-06-18"
         },
         {
             "id": "mx676xdvta9wj",
@@ -1977,7 +2077,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.\n\nICA-temat Midsommar gäller vecka 25.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-06-25",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -1987,7 +2087,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-06-25"
         },
         {
             "id": "mx676xdwyam4b",
@@ -1995,7 +2096,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-06-26",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2005,7 +2106,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-06-26"
         },
         {
             "id": "mx676xdxvbc7n",
@@ -2013,7 +2115,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-06-28",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2023,7 +2125,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-06-28"
         },
         {
             "id": "mx676xdy59vkw",
@@ -2031,7 +2134,7 @@
             "beskrivning": "ICA gemensamt tema. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-07-12",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2041,7 +2144,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-07-12"
         },
         {
             "id": "mx676xdz7pdeo",
@@ -2049,7 +2153,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-07-13",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2059,7 +2163,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-07-13"
         },
         {
             "id": "mx676xe0adssb",
@@ -2067,7 +2172,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-07-23",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2077,7 +2182,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-07-23"
         },
         {
             "id": "mx676xe1ovmx4",
@@ -2085,7 +2191,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-07-29",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2095,7 +2201,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-07-29"
         },
         {
             "id": "mx676xe2fc3xc",
@@ -2103,7 +2210,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-08-03",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2113,7 +2220,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-08-03"
         },
         {
             "id": "mx676xe3riwug",
@@ -2121,7 +2229,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-08-08",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2131,7 +2239,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-08-08"
         },
         {
             "id": "mx676xe4a4ixh",
@@ -2139,7 +2248,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-08-09",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2149,7 +2258,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-08-09"
         },
         {
             "id": "mx676xe5uaoq5",
@@ -2157,7 +2267,7 @@
             "beskrivning": "ICA gemensamt tema. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-08-16",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2167,7 +2277,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-08-16"
         },
         {
             "id": "mx676xe6qoj0z",
@@ -2175,7 +2286,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-08-16",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2185,7 +2296,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-08-16"
         },
         {
             "id": "mx676xe7nq30a",
@@ -2193,7 +2305,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-08-19",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2203,7 +2315,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-08-19"
         },
         {
             "id": "mx676xe8bvgep",
@@ -2211,7 +2324,7 @@
             "beskrivning": "ICA Supermarket-aktivitet. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-08-23",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2221,7 +2334,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-08-23"
         },
         {
             "id": "mx676xe99sldt",
@@ -2229,7 +2343,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-08-23",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2239,7 +2353,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-08-23"
         },
         {
             "id": "mx676xeag1kz5",
@@ -2247,7 +2362,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-09-11",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2257,7 +2372,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-09-11"
         },
         {
             "id": "mx676xebc2sq3",
@@ -2265,7 +2381,7 @@
             "beskrivning": "ICA gemensamt tema. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-09-13",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2275,7 +2391,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-09-13"
         },
         {
             "id": "mx676xecbg47s",
@@ -2283,7 +2400,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-09-25",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2293,7 +2410,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-09-25"
         },
         {
             "id": "mx676xeddayxj",
@@ -2301,7 +2419,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-09-29",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2311,7 +2429,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-09-29"
         },
         {
             "id": "mx676xeekziw8",
@@ -2319,7 +2438,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-09-29",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2329,7 +2448,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-09-29"
         },
         {
             "id": "mx676xefvg8um",
@@ -2337,7 +2457,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-10-01",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2347,7 +2467,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-10-01"
         },
         {
             "id": "mx676xeg35bmu",
@@ -2355,7 +2476,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-10-04",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2365,7 +2486,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-10-04"
         },
         {
             "id": "mx676xehzzbo1",
@@ -2373,7 +2495,7 @@
             "beskrivning": "ICA gemensamt tema. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-10-04",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2383,7 +2505,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-10-04"
         },
         {
             "id": "mx676xeio8j0a",
@@ -2391,7 +2514,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-10-10",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2401,7 +2524,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-10-10"
         },
         {
             "id": "mx676xej3jqku",
@@ -2409,7 +2533,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-10-14",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2419,7 +2543,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-10-14"
         },
         {
             "id": "mx676xekmjrhv",
@@ -2427,7 +2552,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-10-15",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2437,7 +2562,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-10-15"
         },
         {
             "id": "mx676xelbq0ra",
@@ -2445,7 +2571,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-10-18",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2455,7 +2581,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-10-18"
         },
         {
             "id": "mx676xem3la8m",
@@ -2463,7 +2590,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-10-25",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2473,7 +2600,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-10-25"
         },
         {
             "id": "mx676xeno5i40",
@@ -2481,7 +2609,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-10-26",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2491,7 +2619,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-10-26"
         },
         {
             "id": "mx676xeowmdls",
@@ -2499,7 +2628,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-10-29",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2509,7 +2638,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-10-29"
         },
         {
             "id": "mx676xepzih5n",
@@ -2517,7 +2647,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-10-31",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2527,7 +2657,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-10-31"
         },
         {
             "id": "mx676xequ8yo4",
@@ -2535,7 +2666,7 @@
             "beskrivning": "ICA gemensamt tema. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-01",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2545,7 +2676,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-01"
         },
         {
             "id": "mx676xer85onr",
@@ -2553,7 +2685,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-01",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2563,7 +2695,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-01"
         },
         {
             "id": "mx676xes11qiz",
@@ -2571,7 +2704,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-01",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2581,7 +2714,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-01"
         },
         {
             "id": "mx676xetux93g",
@@ -2589,7 +2723,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-06",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2599,7 +2733,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-06"
         },
         {
             "id": "mx676xeuvfgwv",
@@ -2607,7 +2742,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-07",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2617,7 +2752,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-07"
         },
         {
             "id": "mx676xev0mnux",
@@ -2625,7 +2761,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-10",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2635,7 +2771,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-10"
         },
         {
             "id": "mx676xew2acdc",
@@ -2643,7 +2780,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-11",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2653,7 +2790,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-11"
         },
         {
             "id": "mx676xexu18lh",
@@ -2661,7 +2799,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-13",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2671,7 +2809,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-13"
         },
         {
             "id": "mx676xey305z1",
@@ -2679,7 +2818,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-14",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2689,7 +2828,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-14"
         },
         {
             "id": "mx676xezejuv1",
@@ -2697,7 +2837,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-14",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2707,7 +2847,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-14"
         },
         {
             "id": "mx676xf0tizvy",
@@ -2715,7 +2856,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-14",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2725,7 +2866,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-14"
         },
         {
             "id": "mx676xf1ezpa6",
@@ -2733,7 +2875,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-17",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2743,7 +2885,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-17"
         },
         {
             "id": "mx676xf2gudg3",
@@ -2751,7 +2894,7 @@
             "beskrivning": "ICA gemensamt tema. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-22",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2761,7 +2904,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-22"
         },
         {
             "id": "mx676xf37s5ur",
@@ -2769,7 +2913,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-22",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2779,7 +2923,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-22"
         },
         {
             "id": "mx676xf4qe9tr",
@@ -2787,7 +2932,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-25",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2797,7 +2942,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-25"
         },
         {
             "id": "mx676xf5ho4fa",
@@ -2805,7 +2951,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-28",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2815,7 +2961,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-28"
         },
         {
             "id": "mx676xf6ju2gd",
@@ -2823,7 +2970,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-11-30",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2833,7 +2980,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-11-30"
         },
         {
             "id": "mx676xf72cqz6",
@@ -2841,7 +2989,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-12-01",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2851,7 +2999,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-12-01"
         },
         {
             "id": "mx676xf8r6vru",
@@ -2859,7 +3008,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-12-05",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2869,7 +3018,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-12-05"
         },
         {
             "id": "mx676xf978n85",
@@ -2877,7 +3027,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-12-09",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2887,7 +3037,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-12-09"
         },
         {
             "id": "mx676xfah2uag",
@@ -2895,7 +3046,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-12-10",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2905,7 +3056,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-12-10"
         },
         {
             "id": "mx676xfbk3uxs",
@@ -2913,7 +3065,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-12-12",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2923,7 +3075,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-12-12"
         },
         {
             "id": "mx676xfcb74og",
@@ -2931,7 +3084,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-12-13",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2941,7 +3094,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-12-13"
         },
         {
             "id": "mx676xfdl6xo9",
@@ -2949,7 +3103,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-12-19",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2959,7 +3113,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-12-19"
         },
         {
             "id": "mx676xfebj5d1",
@@ -2967,7 +3122,7 @@
             "beskrivning": "Temadag. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-12-21",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2977,7 +3132,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-12-21"
         },
         {
             "id": "mx676xfftxyj6",
@@ -2985,7 +3141,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-12-24",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -2995,7 +3151,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-12-24"
         },
         {
             "id": "mx676xfg1xmh5",
@@ -3003,7 +3160,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-12-24",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -3013,7 +3170,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-12-24"
         },
         {
             "id": "mx676xfhjg8yt",
@@ -3021,7 +3179,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-12-25",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -3031,7 +3189,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-12-25"
         },
         {
             "id": "mx676xfiaaqka",
@@ -3039,7 +3198,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-12-26",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -3049,7 +3208,8 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-12-26"
         },
         {
             "id": "mx676xfjmwd0q",
@@ -3057,7 +3217,7 @@
             "beskrivning": "Kalenderhändelse. Från ICA:s kommunikationsplan 2027.",
             "status": "ide",
             "inspelning": "",
-            "publicering": "2027-12-31",
+            "publicering": "",
             "ansvarig": "",
             "kanaler": [
                 "Instagram",
@@ -3067,13 +3227,14 @@
             "skapad": "2026-12-02T14:05:04.000Z",
             "andrad": "2026-12-02T14:05:04.000Z",
             "skapadAv": "Kalle",
-            "kalla": "ica-kommunikationsplan-2027"
+            "kalla": "ica-kommunikationsplan-2027",
+            "handelse": "2027-12-31"
         },
         {
             "id": "mx7ick4xebw0d",
             "titel": "7%",
             "beskrivning": "",
-            "status": "inspelad",
+            "status": "publicering",
             "inspelning": "2026-12-03",
             "publicering": "2026-12-13",
             "ansvarig": "",
@@ -3092,7 +3253,7 @@
             "id": "mx7jpryolpnzd",
             "titel": "Stammis",
             "beskrivning": "PDF behövs",
-            "status": "planerad",
+            "status": "inspelning",
             "inspelning": "2026-12-03",
             "publicering": "2026-12-07",
             "ansvarig": "Båda",
@@ -3108,7 +3269,7 @@
             "skapadAv": "Kalle"
         }
     ],
-    "uppdaterad": "2026-12-03T12:43:56+00:00",
+    "uppdaterad": "2026-12-03T13:27:12.000Z",
     "forslag": [
         {
             "id": "1a231da85618mvto",
