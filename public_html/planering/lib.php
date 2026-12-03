@@ -313,3 +313,103 @@ function planering_fil_skriv(string $slug, array $data, ?string $sha): string
     fclose($fp);
     return sha1($nytt);
 }
+
+/* ------------------------------------------------------------------ */
+/* Säkerhetskopior: backup/<slug>/<YYYY-MM-DD>.json i samma lagring     */
+/* ------------------------------------------------------------------ */
+
+function planering_backup_namn_ok(string $namn): bool
+{
+    return (bool) preg_match('/^\d{4}-\d{2}-\d{2}[a-z0-9-]*\.json$/', $namn);
+}
+
+/** Lista säkerhetskopior, nyast först. @return list<string> */
+function planering_backup_lista(string $slug): array
+{
+    $c = planering_config();
+    if (($c['lagring'] ?? 'github') === 'fil') {
+        $mapp = dirname(planering_fil_sokvag($slug)) . '/backup/' . $slug;
+        $namn = is_dir($mapp) ? array_map('basename', glob($mapp . '/*.json') ?: []) : [];
+    } else {
+        $gh = $c['github'];
+        $sokvag = '/repos/' . $gh['repo'] . '/contents/backup/' . rawurlencode($slug) . '?ref=' . rawurlencode($gh['branch'] ?? 'main');
+        [$status, $svar] = planering_github_anrop('GET', $sokvag);
+        if ($status === 404) {
+            return [];
+        }
+        if ($status !== 200) {
+            throw new RuntimeException('GitHub svarade ' . $status . ': ' . ($svar['message'] ?? ''));
+        }
+        $namn = array_column(array_filter($svar, fn($f) => ($f['type'] ?? '') === 'file'), 'name');
+    }
+    $namn = array_values(array_filter($namn, 'planering_backup_namn_ok'));
+    rsort($namn);
+    return $namn;
+}
+
+function planering_backup_las(string $slug, string $namn): ?array
+{
+    if (!planering_backup_namn_ok($namn)) {
+        return null;
+    }
+    $c = planering_config();
+    if (($c['lagring'] ?? 'github') === 'fil') {
+        $fil = dirname(planering_fil_sokvag($slug)) . '/backup/' . $slug . '/' . $namn;
+        $data = is_file($fil) ? json_decode((string) file_get_contents($fil), true) : null;
+        return is_array($data) ? $data : null;
+    }
+    $gh = $c['github'];
+    $sokvag = '/repos/' . $gh['repo'] . '/contents/backup/' . rawurlencode($slug) . '/' . rawurlencode($namn) . '?ref=' . rawurlencode($gh['branch'] ?? 'main');
+    [$status, $svar] = planering_github_anrop('GET', $sokvag);
+    if ($status !== 200) {
+        return null;
+    }
+    $innehall = $svar['content'] ?? '';
+    if ($innehall === '' && !empty($svar['download_url'])) {
+        return null; // större än 1 MB: stöds inte här
+    }
+    $data = json_decode((string) base64_decode($innehall), true);
+    return is_array($data) ? $data : null;
+}
+
+function planering_backup_skriv(string $slug, string $namn, array $data, string $meddelande): void
+{
+    if (!planering_backup_namn_ok($namn)) {
+        throw new InvalidArgumentException('Ogiltigt namn på säkerhetskopia.');
+    }
+    $c = planering_config();
+    if (($c['lagring'] ?? 'github') === 'fil') {
+        $mapp = dirname(planering_fil_sokvag($slug)) . '/backup/' . $slug;
+        if (!is_dir($mapp)) {
+            mkdir($mapp, 0775, true);
+        }
+        file_put_contents($mapp . '/' . $namn, planering_json($data));
+        return;
+    }
+    $gh = $c['github'];
+    $kropp = ['message' => $meddelande, 'content' => base64_encode(planering_json($data)), 'branch' => $gh['branch'] ?? 'main'];
+    [$status, $svar] = planering_github_anrop('PUT', '/repos/' . $gh['repo'] . '/contents/backup/' . rawurlencode($slug) . '/' . rawurlencode($namn), $kropp);
+    if ($status !== 200 && $status !== 201) {
+        throw new RuntimeException('GitHub svarade ' . $status . ': ' . ($svar['message'] ?? ''));
+    }
+}
+
+/* ---------- administratör (Kalle) ---------- */
+
+/** Lösenordshash för återställningssidan: i config ('admin_losenord_hash') eller i planering-privat/admin-hash.txt */
+function planering_admin_hash(): ?string
+{
+    $c = planering_config();
+    if (!empty($c['admin_losenord_hash'])) {
+        return (string) $c['admin_losenord_hash'];
+    }
+    $bas = $c['privat_mapp'] ?? (dirname(__DIR__, 2) . '/planering-privat');
+    $fil = rtrim($bas, '/') . '/admin-hash.txt';
+    $hash = is_file($fil) ? trim((string) file_get_contents($fil)) : '';
+    return $hash !== '' ? $hash : null;
+}
+
+function planering_admin_inloggad(): bool
+{
+    return !empty($_SESSION['admin']) && (int) $_SESSION['admin'] > time() - 60 * 60 * 8;
+}

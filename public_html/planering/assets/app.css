@@ -10,6 +10,7 @@
   --fara: #b3261e;
   --insp: #2f6fde;
   --publ: #1f8a4c;
+  --hand: #c26a12;
   --radie: 10px;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--text);
@@ -77,6 +78,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .kort-datum { display: flex; gap: 10px; margin: 7px 0 0; font-size: 12px; }
 .kort-datum .d-insp { color: var(--insp); }
 .kort-datum .d-publ { color: var(--publ); }
+.kort-datum .d-hand { color: var(--hand); }
 .kort-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 7px 0 0; font-size: 12px; color: var(--dov); align-items: center; }
 .kort-meta:empty { display: none; }
 .tagg { background: #f0eee9; border-radius: 6px; padding: 1px 7px; color: var(--text); }
@@ -88,6 +90,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .prick { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-left: 8px; }
 .prick-insp { background: var(--insp); }
 .prick-publ { background: var(--publ); }
+.prick-hand { background: var(--hand); }
 .kal-vecka { background: #efede8; font-size: 12px; color: var(--dov); padding: 10px 0; text-align: center; font-variant-numeric: tabular-nums; }
 .kal-vecka-rubrik { padding-left: 0; padding-right: 0; text-align: center; }
 .kal-rutnat { display: grid; grid-template-columns: 38px repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--linje); border: 1px solid var(--linje); border-radius: 12px; overflow: hidden; }
@@ -101,11 +104,9 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .kal-chip b { font-weight: 600; }
 /* statusfärger: kanten och pricken visar status */
 .status-ide { --st: #d6428f; --st-bg: #fcebf4; }
-.status-planerad { --st: #2f6fde; --st-bg: #eaf1fd; }
-.status-inspelad { --st: #7b4fd0; --st-bg: #f1ecfb; }
-.status-redigeras { --st: #d9822b; --st-bg: #fdf2e6; }
-.status-klar { --st: #0f9488; --st-bg: #e4f5f3; }
-.status-publicerad { --st: #1f8a4c; --st-bg: #e7f4ec; }
+.status-inspelning { --st: #2f6fde; --st-bg: #eaf1fd; }
+.status-publicering { --st: #1f8a4c; --st-bg: #e7f4ec; }
+.status-handelse { --st: #d9822b; --st-bg: #fdf2e6; }
 .kal-chip[class*="status-"] { border-left-color: var(--st); background: var(--st-bg); }
 .kort[class*="status-"] { border-left: 4px solid var(--st); }
 .agenda-rad[class*="status-"] { border-left: 4px solid var(--st); }
@@ -115,7 +116,6 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .status-legend > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .kal-typer { white-space: nowrap; margin-left: 6px; }
 .kal-typer b { font-weight: 600; color: var(--text); }
-.kal-chip.status-publicerad { opacity: .6; }
 .odaterade { margin-top: 20px; }
 .odaterade h3 { font-size: 14px; margin-bottom: 8px; }
 .odaterade-lista { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -179,7 +179,21 @@ a.knapp { text-decoration: none; color: var(--text); display: inline-block; }
 
 /* ---------- agenda (mobil) ---------- */
 .agenda { display: none; margin-top: 16px; }
-.agenda-huvud { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.agenda-huvud { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.agenda-huvud h3 { margin-right: auto; }
+.agenda-ny { padding: 7px 12px; }
+/* meny för ny aktivitet på en dag */
+.dag-meny { position: fixed; z-index: 60; background: #fff; border: 1px solid var(--linje); border-radius: 12px; box-shadow: 0 12px 34px rgba(0, 0, 0, .16); padding: 10px; min-width: 210px; display: flex; flex-direction: column; gap: 4px; }
+.dag-meny-rubrik { margin: 2px 4px 0; font-weight: 700; font-size: 15px; }
+.dag-meny-fraga { margin: 0 4px 4px; font-size: 12.5px; color: var(--dov); }
+.dag-meny-val { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; background: #f6f5f2; border-radius: 8px; padding: 9px 10px; font: inherit; font-size: 14px; cursor: pointer; }
+.dag-meny-val:hover, .dag-meny-val:focus-visible { background: #efede8; outline: none; }
+.dag-meny-val b { width: 34px; font-size: 12px; }
+.dag-meny-val.chip-insp b { color: var(--insp); }
+.dag-meny-val.chip-publ b { color: var(--publ); }
+.dag-meny-val.chip-hand b { color: var(--hand); }
+.kal-dag:not(.utanfor) { cursor: cell; }
+.kal-dag:hover .kal-nr { box-shadow: inset 0 0 0 1px var(--linje); }
 .agenda-huvud h3 { font-size: 15px; }
 .agenda-lista { list-style: none; margin: 0; padding: 0; background: var(--yta); border: 1px solid var(--linje); border-radius: 12px; overflow: hidden; }
 .agenda-lista li + li { border-top: 1px solid var(--linje); }
