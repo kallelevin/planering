@@ -1,6 +1,6 @@
 <?php
 /**
- * PlanICA: säkerhetskopior och återställning. Bara för Kalle (eget lösenord).
+ * ICA Content Planner: säkerhetskopior och återställning. Bara för Kalle (eget lösenord).
  * Adress: /planering/aterstall.php?kund=ica-kronan
  */
 declare(strict_types=1);
@@ -178,7 +178,7 @@ if ($admin) {
 <?php if (!$admin): ?>
   <div class="kort" style="max-width:360px;margin:60px auto">
     <h1>Säkerhetskopior</h1>
-    <p class="dov">PlanICA · <?= $h($namn) ?>. Bara för administratör.</p>
+    <p class="dov">ICA Content Planner · <?= $h($namn) ?>. Bara för administratör.</p>
     <?php if ($fel): ?><p class="fel"><?= $h($fel) ?></p><?php endif; ?>
     <form method="post">
       <input type="hidden" name="atgard" value="logga-in">
@@ -191,7 +191,7 @@ if ($admin) {
   <div class="topp">
     <div>
       <h1>Säkerhetskopior</h1>
-      <p class="dov" style="margin:0">PlanICA · <?= $h($namn) ?> · <a href="/planering/<?= $h($slug) ?>/">Till planeringen</a></p>
+      <p class="dov" style="margin:0">ICA Content Planner · <?= $h($namn) ?> · <a href="/planering/<?= $h($slug) ?>/">Till planeringen</a></p>
     </div>
     <a href="<?= $h($self) ?>&amp;logga-ut=1">Logga ut</a>
   </div>

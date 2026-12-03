@@ -45,8 +45,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['losenord'])) {
 }
 
 $namn = (string) ($kund['namn'] ?? $slug);
-$version = '23';
-$verktyg = 'PlanICA';
+$version = '24';
+$verktyg = 'ICA Content Planner';
 
 // Valfritt kundtema: tema.css och logga.(svg|png|webp|jpg) i kundens mapp
 $kundMapp = __DIR__ . '/' . $slug;
@@ -71,7 +71,7 @@ foreach (['svg', 'png', 'webp', 'jpg'] as $ext) {
     <form method="post" class="login-kort" autocomplete="on">
       <?php if ($logga): ?><img class="login-logga" src="<?= $h($logga) ?>" alt="<?= $h($namn) ?>"><?php endif; ?>
       <p class="login-overrubrik"><?= $h($namn) ?></p>
-      <h1 class="verktygsnamn">Plan<span>ICA</span></h1>
+      <h1 class="verktygsnamn"><span>ICA</span> Content Planner</h1>
       <label for="losenord">Lösenord</label>
       <input id="losenord" name="losenord" type="password" required autofocus autocomplete="current-password">
       <?php if ($fel): ?><p class="login-fel"><?= $h($fel) ?></p><?php endif; ?>

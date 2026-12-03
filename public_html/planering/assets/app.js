@@ -259,7 +259,7 @@
       rot.dataset.logga ? h('img', { class: 'topp-logga', src: rot.dataset.logga, alt: '' }) : null,
       h('div', {},
         h('span', { class: 'overrubrik' }, KUND),
-        h('h1', { class: 'verktygsnamn' }, 'Plan', h('span', {}, 'ICA')))),
+        h('h1', { class: 'verktygsnamn' }, 'ICA Content Planner'))),
     h('div', { class: 'flikrad' },
       h('nav', { class: 'flikar' }, vyKnappar.tavla, vyKnappar.kalender, vyKnappar.statistik),
       nyIdeKnapp),

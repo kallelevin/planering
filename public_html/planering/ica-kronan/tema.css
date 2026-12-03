@@ -31,6 +31,6 @@ body.har-tema .ruta-varde { font-family: 'ICA Rubrik', system-ui, -apple-system,
 body.har-tema .login-kort h1, body.har-tema .topp-titel h1 { font-weight: 900; }
 body.har-tema .login-logga { max-width: 200px; max-height: 98px; margin: 0 auto 18px; }
 
-/* verktygsnamnet PlanICA: ICA i rött på inloggningen */
+/* verktygsnamnet ICA Content Planner: ICA i rött på inloggningen */
 body.har-tema .login-kort .verktygsnamn span { color: #e3000b; }
-body.har-tema .login-kort h1.verktygsnamn { font-size: 34px; }
+body.har-tema .login-kort h1.verktygsnamn { font-size: 28px; line-height: 1.15; }
