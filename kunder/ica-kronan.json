@@ -3087,9 +3087,28 @@
             "skapad": "2026-12-03T12:05:09.487Z",
             "andrad": "2026-12-03T12:26:40.472Z",
             "skapadAv": "Kalle"
+        },
+        {
+            "id": "mx7jpryolpnzd",
+            "titel": "Stammis",
+            "beskrivning": "PDF behövs",
+            "status": "planerad",
+            "inspelning": "",
+            "publicering": "2026-12-07",
+            "ansvarig": "Båda",
+            "kanaler": [
+                "Instagram",
+                "Facebook"
+            ],
+            "inlagg": [],
+            "statistik": [],
+            "kommentarer": [],
+            "skapad": "2026-12-03T12:43:25.776Z",
+            "andrad": "2026-12-03T12:43:25.776Z",
+            "skapadAv": "Kalle"
         }
     ],
-    "uppdaterad": "2026-12-03T12:42:14+00:00",
+    "uppdaterad": "2026-12-03T12:43:24+00:00",
     "forslag": [
         {
             "id": "1a231da85618mvto",
