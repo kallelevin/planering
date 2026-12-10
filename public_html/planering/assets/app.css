@@ -306,7 +306,9 @@ section[hidden] { display: none; }
   .topp-titel { grid-column: 1; grid-row: 1; }
   .logga-ut { grid-column: 2; grid-row: 1; font-size: 13px; }
   .flikrad { grid-column: 1 / -1; justify-self: stretch; gap: 8px; flex-wrap: nowrap; }
-  .flikrad .flik { padding: 6px 10px; }
+  .flikrad .flikar { flex: 1; min-width: 0; }
+  .flikrad .flik { flex: 1; padding: 6px 4px; font-size: 14px; white-space: nowrap; }
+  .flikrad .ny-text { display: none; }
   .flikrad .knapp { padding: 8px 10px; white-space: nowrap; margin-left: auto; }
   .topp-hoger { grid-column: 1 / -1; margin-left: 0; justify-content: space-between; gap: 10px; }
   .topp-hoger .sync { order: 3; flex-basis: 100%; min-width: 0; }
@@ -336,4 +338,31 @@ section[hidden] { display: none; }
   .kal-chip b { display: none; }
   .kal-forklaring { margin-left: 0; width: 100%; }
   .falt-rad { flex-direction: column; }
+}
+
+/* bibliotek */
+.bibliotek { display: flex; flex-direction: column; gap: 16px; }
+.bib-huvud { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.bib-huvud h2 { margin: 0; font-size: 20px; }
+.bib-intro { margin: 4px 0 0; color: var(--dov); font-size: 13.5px; }
+.bib-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.bib-chip { border: 1px solid var(--linje); background: var(--yta); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.bib-chip.aktiv { background: var(--text); color: #fff; border-color: var(--text); }
+.bib-antal { font-size: 11.5px; opacity: .7; }
+.bib-rutnat { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.bib-ruta { background: var(--yta); border: 1px solid var(--linje); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.bib-bild { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 360px; background: #111; border: 0; padding: 0; cursor: pointer; }
+.bib-bild video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.bib-spela { position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; display: grid; place-items: center; font-size: 18px; padding-left: 3px; transition: transform .15s; }
+.bib-bild:hover .bib-spela { transform: scale(1.1); }
+.bib-version { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 7px; }
+.bib-text { padding: 12px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; flex: 1; }
+.bib-text h3 { margin: 0; font-size: 14.5px; line-height: 1.3; }
+.bib-info { margin: 0; color: var(--dov); font-size: 12.5px; }
+.bib-knappar { display: flex; gap: 6px; margin-top: auto; padding-top: 4px; width: 100%; }
+.bib-knappar .knapp { flex: 1; text-align: center; padding: 7px 6px; font-size: 13px; white-space: nowrap; }
+@media (max-width: 700px) {
+  .bibliotek { padding: 0 12px; }
+  .bib-rutnat { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .bib-knappar { flex-direction: column; }
 }

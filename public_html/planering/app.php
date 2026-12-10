@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['losenord'])) {
 }
 
 $namn = (string) ($kund['namn'] ?? $slug);
-$version = '26';
+$version = '27';
 $verktyg = 'ICA Content Planner';
 
 // Valfritt kundtema: tema.css och logga.(svg|png|webp|jpg) i kundens mapp

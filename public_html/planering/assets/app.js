@@ -249,11 +249,12 @@
   const vyKnappar = {
     tavla: h('button', { class: 'flik', onclick: () => byttVy('tavla') }, 'Tavla'),
     kalender: h('button', { class: 'flik', onclick: () => byttVy('kalender') }, 'Kalender'),
+    bibliotek: h('button', { class: 'flik', onclick: () => byttVy('bibliotek') }, 'Bibliotek'),
     statistik: h('button', { class: 'flik', onclick: () => byttVy('statistik') }, 'Statistik'),
   };
   const jagKnapp = h('button', { class: 'lank jag', onclick: () => valjJag() });
   const forslagBadge = h('span', { class: 'badge', hidden: true });
-  const nyIdeKnapp = h('button', { class: 'knapp knapp-svart', onclick: () => oppnaNyIde() }, '+ Ny idé', forslagBadge);
+  const nyIdeKnapp = h('button', { class: 'knapp knapp-svart', onclick: () => oppnaNyIde() }, '+', h('span', { class: 'ny-text' }, ' Ny idé'), forslagBadge);
   const huvud = h('header', { class: 'topp' },
     h('div', { class: 'topp-titel' },
       rot.dataset.logga ? h('img', { class: 'topp-logga', src: rot.dataset.logga, alt: '' }) : null,
@@ -261,7 +262,7 @@
         h('span', { class: 'overrubrik' }, KUND),
         h('h1', { class: 'verktygsnamn' }, 'ICA Content Planner'))),
     h('div', { class: 'flikrad' },
-      h('nav', { class: 'flikar' }, vyKnappar.tavla, vyKnappar.kalender, vyKnappar.statistik),
+      h('nav', { class: 'flikar' }, vyKnappar.tavla, vyKnappar.kalender, vyKnappar.bibliotek, vyKnappar.statistik),
       nyIdeKnapp),
     h('div', { class: 'topp-hoger' },
       statusEl,
@@ -276,13 +277,14 @@
     vyKnappar.tavla.classList.toggle('aktiv', st.vy === 'tavla');
     vyKnappar.kalender.classList.toggle('aktiv', st.vy === 'kalender');
     vyKnappar.statistik.classList.toggle('aktiv', st.vy === 'statistik');
+    vyKnappar.bibliotek.classList.toggle('aktiv', st.vy === 'bibliotek');
     jagKnapp.textContent = st.jag ? 'Inloggad som: ' + st.jag : 'Vem är du?';
     const antalForslag = st.data && Array.isArray(st.data.forslag) ? st.data.forslag.length : 0;
     forslagBadge.hidden = !antalForslag;
     forslagBadge.textContent = antalForslag;
     nyIdeKnapp.title = antalForslag ? antalForslag + ' idéförslag väntar' : 'Ny idé';
     if (!st.data) { yta.replaceChildren(h('p', { class: 'laddar' }, 'Hämtar planeringen…')); return; }
-    yta.replaceChildren(st.vy === 'kalender' ? ritaKalender() : st.vy === 'statistik' ? ritaStatistik() : ritaTavla());
+    yta.replaceChildren(st.vy === 'kalender' ? ritaKalender() : st.vy === 'statistik' ? ritaStatistik() : st.vy === 'bibliotek' ? ritaBibliotek() : ritaTavla());
   }
 
   /* ---------- tavla ---------- */
@@ -1037,6 +1039,55 @@
     } finally {
       pagandeUppladdning = null;
     }
+  }
+
+  /* ---------- bibliotek ---------- */
+  const BIB_FILTER = [['alla', 'Alla'], ['vantar', 'Väntar på godkännande'], ['andras', 'Ändringar önskas'], ['godkand', 'Godkända']];
+  function ritaBibliotek() {
+    const poster = [];
+    for (const k of st.data.kort) {
+      const versioner = videorAv(k);
+      const v = versioner[0];
+      if (v && !videoRensad(k, v)) poster.push({ k, v, antal: versioner.length });
+    }
+    poster.sort((a, b) => String(b.v.uppladdad || '').localeCompare(String(a.v.uppladdad || '')));
+    const filter = st.bibFilter || 'alla';
+    const antal = (id) => (id === 'alla' ? poster.length : poster.filter((p) => (p.v.status || 'vantar') === id).length);
+    const synliga = filter === 'alla' ? poster : poster.filter((p) => (p.v.status || 'vantar') === filter);
+
+    const chips = h('div', { class: 'bib-filter' }, BIB_FILTER.map(([id, namn]) =>
+      h('button', { type: 'button', class: 'bib-chip' + (filter === id ? ' aktiv' : ''), onclick: () => { st.bibFilter = id; rita(); } },
+        namn, h('span', { class: 'bib-antal' }, antal(id)))));
+
+    if (!poster.length) {
+      return h('div', { class: 'bibliotek' }, h('div', { class: 'stat-tom' },
+        h('h3', {}, 'Inga videor än'),
+        h('p', {}, 'Färdiga videor som laddas upp på korten samlas här, med den senaste versionen först.')));
+    }
+
+    const ruta = ({ k, v, antal: n }) => {
+      const s = VIDEO_STATUS[v.status] || VIDEO_STATUS.vantar;
+      const datum = k.publicering ? 'Publiceras ' + kortDatum(k.publicering) : k.handelse ? 'Händelse ' + kortDatum(k.handelse) : null;
+      return h('article', { class: 'bib-ruta' },
+        h('button', { type: 'button', class: 'bib-bild', 'aria-label': 'Öppna ' + k.titel, onclick: () => oppnaKort(k.id) },
+          h('video', { muted: true, playsinline: true, preload: 'metadata', src: VIDEO_URL + '&atgard=visa&id=' + v.id + '#t=0.5' }),
+          h('span', { class: 'bib-spela' }, '▶'),
+          h('span', { class: 'bib-version' }, 'v' + v.version)),
+        h('div', { class: 'bib-text' },
+          h('h3', {}, k.titel),
+          h('span', { class: 'video-status ' + s.klass }, s.namn),
+          h('p', { class: 'bib-info' }, [datum, 'Uppladdad ' + kortDatum(String(v.uppladdad || '').slice(0, 10)) + (v.uppladdadAv ? ' av ' + v.uppladdadAv : ''), n > 1 ? n + ' versioner' : null].filter(Boolean).join(' · ')),
+          h('div', { class: 'bib-knappar' },
+            h('button', { type: 'button', class: 'knapp', onclick: () => oppnaKort(k.id) }, 'Öppna'),
+            h('a', { class: 'knapp knapp-svart', href: VIDEO_URL + '&atgard=ladda&id=' + v.id + '&namn=' + encodeURIComponent(videoFilnamn(k, v)) }, '↓ Ladda ner'))));
+    };
+
+    return h('div', { class: 'bibliotek' },
+      h('div', { class: 'bib-huvud' },
+        h('div', {}, h('h2', {}, 'Bibliotek'), h('p', { class: 'bib-intro' }, 'Alla färdiga videor, senast uppladdade först. Videor rensas ' + VIDEO_RENSA_DAGAR + ' dagar efter publicering.')),
+        chips),
+      synliga.length ? h('div', { class: 'bib-rutnat' }, synliga.map(ruta))
+        : h('p', { class: 'tom' }, 'Inga videor med den statusen just nu.'));
   }
 
   function ritaVideo(k) {
