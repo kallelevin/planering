@@ -883,52 +883,7 @@
 
     const falt = (etikett, el) => h('label', { class: 'falt' }, h('span', {}, etikett), el);
 
-    // Publicerat inlägg: länk och statistik per plattform
-    const statFalt = {};
-    const lankFalt = {};
-    const statBlock = PLATTFORMAR.map((pl) => {
-      const tidigare = (k.statistik || {})[pl.id] || {};
-      lankFalt[pl.id] = h('input', { type: 'url', value: (k.inlagg || {})[pl.id] || '', placeholder: 'Länk till inlägget på ' + pl.namn });
-      statFalt[pl.id] = {};
-      const rutor = pl.matt.map(([nyckel, namn]) => {
-        const el = h('input', { type: 'number', min: '0', inputmode: 'numeric', value: tidigare[nyckel] ?? '' });
-        statFalt[pl.id][nyckel] = el;
-        return h('label', { class: 'stat-falt' }, h('span', {}, namn), el);
-      });
-      return h('div', { class: 'plattform' },
-        h('h4', {}, pl.namn,
-          tidigare.uppdaterad ? h('span', { class: 'stat-kalla' }, (tidigare.kalla === 'automatisk' ? 'Hämtad ' : 'Ifylld ') + kortDatum(tidigare.uppdaterad)) : null),
-        lankFalt[pl.id],
-        h('div', { class: 'stat-rutor' }, rutor));
-    });
-    const harPublicerat = () => ['publicering', 'handelse'].includes(f.status.value) || Object.keys(k.inlagg || {}).length || Object.keys(k.statistik || {}).length;
-    const publiceratSektion = h('section', { class: 'publicerat' },
-      h('h3', {}, 'Publicerat inlägg'),
-      h('p', { class: 'publicerat-intro' }, 'Klistra in länkarna. Siffrorna hämtas automatiskt varje vecka när kontona är kopplade, men kan också fyllas i för hand.'),
-      statBlock);
-    const visaPublicerat = () => { publiceratSektion.hidden = !harPublicerat(); };
-    f.status.addEventListener('change', visaPublicerat);
-    visaPublicerat();
-
     function lasVarden() {
-      const inlagg = {};
-      const statistik = {};
-      for (const pl of PLATTFORMAR) {
-        const url = lankFalt[pl.id].value.trim();
-        if (url) inlagg[pl.id] = url;
-        const tal = {};
-        for (const [nyckel] of pl.matt) {
-          const v = statFalt[pl.id][nyckel].value;
-          if (v !== '' && !Number.isNaN(Number(v))) tal[nyckel] = Math.max(0, Math.round(Number(v)));
-        }
-        if (!Object.keys(tal).length) continue;
-        const tidigare = (k.statistik || {})[pl.id] || {};
-        const tidigareTal = {};
-        for (const [nyckel] of pl.matt) if (tidigare[nyckel] != null) tidigareTal[nyckel] = tidigare[nyckel];
-        statistik[pl.id] = JSON.stringify(tal) === JSON.stringify(tidigareTal)
-          ? { ...tidigare }
-          : { ...tal, uppdaterad: idag(), kalla: 'manuell' };
-      }
       return {
         titel: f.titel.value.trim(),
         beskrivning: f.beskrivning.value.trim(),
@@ -938,8 +893,6 @@
         handelse: f.handelse.value,
         ansvarig: f.ansvarig.value,
         kanaler: kanalRutor.filter((r) => r.cb.checked).map((r) => r.kn),
-        inlagg,
-        statistik,
       };
     }
     const tomtVarde = (v) => (Array.isArray(v) ? [] : v && typeof v === 'object' ? {} : '');
@@ -983,9 +936,7 @@
         if (Object.keys(andringar).length) {
           const text = andringar.status && Object.keys(andringar).length === 1
             ? 'Flyttade "' + varden.titel + '" till ' + statusNamn(andringar.status)
-            : Object.keys(andringar).every((n) => n === 'inlagg' || n === 'statistik')
-              ? 'Uppdaterade statistik för "' + varden.titel + '"'
-              : 'Ändrade "' + varden.titel + '"';
+            : 'Ändrade "' + varden.titel + '"';
           andra(text, (d) => { const x = hitta(d, id); if (x) Object.assign(x, structuredClone(andringar), { andrad: nu }); });
         }
       }
@@ -999,7 +950,6 @@
       h('div', { class: 'falt-rad' }, falt('Status', f.status), falt('Ansvarig', f.ansvarig)),
       h('div', { class: 'falt-rad falt-rad-3' }, falt('Inspelning', f.inspelning), falt('Publicering', f.publicering), falt('Händelse', f.handelse)),
       h('div', { class: 'falt' }, h('span', {}, 'Kanaler'), h('div', { class: 'checkar' }, kanalRutor.map((r) => r.el))),
-      publiceratSektion,
       h('div', { class: 'modal-knappar' },
         h('span', { class: 'flex' }),
         h('button', { type: 'button', class: 'knapp', onclick: forsokStang }, 'Avbryt'),
