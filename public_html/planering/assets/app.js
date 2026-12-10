@@ -361,7 +361,8 @@
         visaStatus ? h('span', { class: 'tagg tagg-status' }, statusNamn(k.status)) : null,
         k.ansvarig ? h('span', { class: 'tagg' }, k.ansvarig) : null,
         (k.kanaler || []).length ? h('span', { class: 'kanaler' }, k.kanaler.join(' · ')) : null,
-        antal ? h('span', { class: 'kommentarer' }, antal + (antal === 1 ? ' kommentar' : ' kommentarer')) : null),
+        antal ? h('span', { class: 'kommentarer' }, antal + (antal === 1 ? ' kommentar' : ' kommentarer')) : null,
+        videoTagg(k)),
       statRad(k));
     el.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/plain', k.id); el.classList.add('drar'); });
     el.addEventListener('dragend', () => el.classList.remove('drar'));
@@ -944,6 +945,10 @@
     const tomtVarde = (v) => (Array.isArray(v) ? [] : v && typeof v === 'object' ? {} : '');
     const startVarden = JSON.stringify(lasVarden());
     const forsokStang = () => {
+      if (pagandeUppladdning) {
+        if (!window.confirm('En video laddas upp just nu. Vill du avbryta uppladdningen?')) return;
+        pagandeUppladdning.avbryt();
+      }
       if (JSON.stringify(lasVarden()) !== startVarden &&
         !window.confirm('Du har ändringar som inte är sparade. Vill du stänga utan att spara?')) return;
       stangModal(bakgrund);
@@ -1001,6 +1006,11 @@
         h('button', { type: 'submit', class: 'knapp knapp-svart' }, befintligt ? 'Spara' : 'Lägg till')));
 
     const modal = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true' }, form);
+    if (befintligt) {
+      // Har kortet en video visas den högst upp, annars under formuläret
+      const video = ritaVideo(befintligt);
+      if ((befintligt.videor || []).length) { video.classList.add('video-overst'); form.firstChild.after(video); } else modal.append(video);
+    }
     const kalLankar = befintligt ? ritaKalenderLankar(befintligt) : null;
     if (kalLankar) modal.append(kalLankar);
     if (befintligt) modal.append(ritaKommentarer(befintligt));
@@ -1015,6 +1025,210 @@
     document.addEventListener('keydown', bakgrund._esc);
     document.body.append(bakgrund);
     if (!befintligt) f.titel.focus();
+  }
+
+  /* ---------- färdig video (Reels) ---------- */
+  const VIDEO_URL = '/planering/video.php?kund=' + encodeURIComponent(SLUG);
+  const VIDEO_RENSA_DAGAR = 60;
+  const VIDEO_STATUS = {
+    vantar: { namn: 'Väntar på godkännande', klass: 'v-vantar' },
+    godkand: { namn: 'Godkänd', klass: 'v-godkand' },
+    andras: { namn: 'Ändringar önskas', klass: 'v-andras' },
+  };
+  let pagandeUppladdning = null;
+  window.addEventListener('beforeunload', (e) => { if (pagandeUppladdning) { e.preventDefault(); e.returnValue = ''; } });
+
+  const videorAv = (k) => (k.videor || []).slice().sort((a, b) => (b.version || 0) - (a.version || 0));
+  const videoRensad = (k, v) => {
+    const datum = k.publicering || k.handelse || String(v.uppladdad || '').slice(0, 10);
+    return !!datum && plusDagar(datum, VIDEO_RENSA_DAGAR) < idag();
+  };
+  const mb = (b) => (b / 1024 / 1024).toLocaleString('sv-SE', { maximumFractionDigits: b < 10 * 1024 * 1024 ? 1 : 0 }) + ' MB';
+  const videoFilnamn = (k, v) => ((k.titel || 'reel') + ' v' + v.version).replace(/[^\p{L}\p{N} ._-]+/gu, '').trim() + '.' + (v.ext || 'mp4');
+
+  function videoTagg(k) {
+    const v = videorAv(k)[0];
+    if (!v) return null;
+    const s = VIDEO_STATUS[v.status] || VIDEO_STATUS.vantar;
+    return h('span', { class: 'tagg video-tagg ' + s.klass, title: s.namn }, '▶ v' + v.version + ' ' + (v.status === 'godkand' ? 'godkänd' : v.status === 'andras' ? 'ändras' : 'väntar'));
+  }
+
+  async function laddaUppVideo(fil, vidProgress) {
+    const ext = (fil.name.split('.').pop() || '').toLowerCase();
+    if (!['mp4', 'mov', 'm4v', 'webm'].includes(ext)) throw new Error('Filtypen stöds inte. Använd MP4, MOV, M4V eller WebM.');
+    const post = async (atgard, extra, kropp, typ) => {
+      const svar = await fetch(VIDEO_URL + '&atgard=' + atgard + (extra || ''), {
+        method: 'POST', credentials: 'same-origin', signal: kontroll.signal,
+        headers: { 'X-Planering': '1', 'Content-Type': typ || 'application/json' }, body: kropp });
+      const j = await svar.json().catch(() => ({}));
+      return { status: svar.status, j };
+    };
+    const kontroll = new AbortController();
+    pagandeUppladdning = { avbryt: () => kontroll.abort() };
+    try {
+      const s = await post('start', '', JSON.stringify({ namn: fil.name, storlek: fil.size, typ: fil.type }));
+      if (s.status !== 200) throw new Error(s.j.fel || 'Uppladdningen kunde inte starta.');
+      const upp = s.j.uppladdning, bit = s.j.bit;
+      let pos = 0, forsok = 0;
+      while (pos < fil.size) {
+        try {
+          const b = await post('bit', '&uppladdning=' + upp + '&fran=' + pos, fil.slice(pos, pos + bit), 'application/octet-stream');
+          if (b.status === 200 || b.status === 409) { pos = b.j.mottaget ?? pos; forsok = 0; vidProgress(pos / fil.size); continue; }
+          throw new Error(b.j.fel || 'Fel vid uppladdning (' + b.status + ')');
+        } catch (e) {
+          if (kontroll.signal.aborted) throw new Error('Uppladdningen avbröts.');
+          if (++forsok > 4) throw e;
+          await new Promise((res) => setTimeout(res, 1500 * forsok));
+        }
+      }
+      const k = await post('klar', '&uppladdning=' + upp, '');
+      if (k.status !== 200) throw new Error(k.j.fel || 'Videon kunde inte sparas.');
+      return k.j;
+    } finally {
+      pagandeUppladdning = null;
+    }
+  }
+
+  function ritaVideo(k) {
+    const sektion = h('section', { class: 'video-sektion' });
+    const filval = h('input', { type: 'file', accept: 'video/mp4,video/quicktime,video/x-m4v,video/webm,.mp4,.mov,.m4v,.webm', hidden: true });
+    let laddar = null; // {andel}
+    let fel = '';
+    let visaAndra = false;
+
+    const andraVideo = (vid, meddelande, fn, kommentar) => {
+      andra(meddelande, (d) => {
+        const x = hitta(d, k.id);
+        const v = x && (x.videor || []).find((y) => y.id === vid);
+        if (!v) return;
+        fn(v, x);
+        if (kommentar) {
+          x.kommentarer = x.kommentarer || [];
+          if (!x.kommentarer.some((c) => c.id === kommentar.id)) x.kommentarer.push({ ...kommentar });
+        }
+      });
+      fyll();
+    };
+    const besluta = async (v, status, text) => {
+      if (!st.jag) { await valjJag(); if (!st.jag) return; }
+      const nu = new Date().toISOString();
+      const kommentar = { id: nyttId(), av: st.jag, tid: nu,
+        text: status === 'godkand' ? 'Godkände video v' + v.version + '.' : 'Vill ha ändringar i video v' + v.version + ': ' + text };
+      andraVideo(v.id, (status === 'godkand' ? 'Godkände' : 'Bad om ändringar i') + ' video v' + v.version + ' av "' + k.titel + '"',
+        (x) => { x.status = status; x.beslut = { av: st.jag, tid: nu, text: text || '' }; }, kommentar);
+    };
+
+    filval.addEventListener('change', async () => {
+      const fil = filval.files[0];
+      filval.value = '';
+      if (!fil) return;
+      if (!st.jag) { await valjJag(); if (!st.jag) return; }
+      fel = ''; laddar = { andel: 0, namn: fil.name, storlek: fil.size }; fyll();
+      try {
+        const res = await laddaUppVideo(fil, (a) => { laddar.andel = a; uppdateraProgress(); });
+        const aktuellt = hitta(st.data, k.id) || k;
+        const version = Math.max(0, ...(aktuellt.videor || []).map((v) => v.version || 0)) + 1;
+        const ny = { id: res.id, ext: res.ext, namn: fil.name, storlek: res.storlek, version, uppladdad: new Date().toISOString(), uppladdadAv: st.jag, status: 'vantar' };
+        andra('Laddade upp video v' + version + ' till "' + k.titel + '"', (d) => {
+          const x = hitta(d, k.id);
+          if (!x) return;
+          x.videor = x.videor || [];
+          if (!x.videor.some((v) => v.id === ny.id)) x.videor.push({ ...ny });
+        });
+      } catch (e) {
+        fel = e.message || 'Uppladdningen misslyckades.';
+      }
+      laddar = null; fyll();
+    });
+
+    let progressEl = null;
+    const uppdateraProgress = () => {
+      if (!progressEl || !laddar) return;
+      progressEl.querySelector('.video-progress-fylld').style.width = Math.round(laddar.andel * 100) + '%';
+      progressEl.querySelector('.video-progress-text').textContent = 'Laddar upp ' + laddar.namn + ' · ' + Math.round(laddar.andel * 100) + ' % av ' + mb(laddar.storlek);
+    };
+
+    function versionRad(v, aktuell) {
+      const s = VIDEO_STATUS[v.status] || VIDEO_STATUS.vantar;
+      const borta = videoRensad(k, v);
+      return h('div', { class: 'video-version' + (aktuell ? ' aktuell' : '') },
+        h('div', { class: 'video-rad' },
+          h('b', {}, 'v' + v.version),
+          h('span', { class: 'video-status ' + s.klass }, s.namn + (v.beslut && v.status !== 'vantar' ? ' av ' + v.beslut.av : '')),
+          h('span', { class: 'video-info' }, (v.uppladdadAv ? v.uppladdadAv + ', ' : '') + tidText(v.uppladdad) + (v.storlek ? ' · ' + mb(v.storlek) : '')),
+          !aktuell && !borta ? h('a', { class: 'lank', href: VIDEO_URL + '&atgard=visa&id=' + v.id, target: '_blank', rel: 'noopener' }, 'Visa') : null,
+          !aktuell && !borta ? h('a', { class: 'lank', href: VIDEO_URL + '&atgard=ladda&id=' + v.id + '&namn=' + encodeURIComponent(videoFilnamn(k, v)) }, 'Ladda ner') : null),
+        v.status === 'andras' && v.beslut && v.beslut.text ? h('p', { class: 'video-beslut' }, '”' + v.beslut.text + '”') : null);
+    }
+
+    function fyll() {
+      const aktuellt = hitta(st.data, k.id) || k;
+      const versioner = videorAv(aktuellt);
+      const senaste = versioner[0];
+      const delar = [h('div', { class: 'video-huvud' },
+        h('h3', {}, 'Färdig video'),
+        h('button', { type: 'button', class: 'knapp' + (senaste ? '' : ' knapp-svart'), disabled: !!laddar, onclick: () => filval.click() },
+          senaste ? 'Ladda upp ny version' : 'Ladda upp video'))];
+      if (laddar) {
+        progressEl = h('div', { class: 'video-progress' },
+          h('div', { class: 'video-progress-spar' }, h('div', { class: 'video-progress-fylld' })),
+          h('div', { class: 'video-progress-rad' },
+            h('span', { class: 'video-progress-text' }),
+            h('button', { type: 'button', class: 'lank', onclick: () => pagandeUppladdning && pagandeUppladdning.avbryt() }, 'Avbryt')));
+        delar.push(progressEl);
+        setTimeout(uppdateraProgress, 0);
+      }
+      if (fel) delar.push(h('p', { class: 'video-fel' }, fel));
+      if (!senaste && !laddar) delar.push(h('p', { class: 'tom' }, 'Ingen video uppladdad än. Ladda upp den färdiga Reelen här, så kan den förhandsvisas, godkännas och laddas ner för publicering.'));
+      if (senaste) {
+        const borta = videoRensad(aktuellt, senaste);
+        delar.push(versionRad(senaste, true));
+        if (borta) {
+          delar.push(h('p', { class: 'tom' }, 'Videon är borttagen från servern. Videor rensas ' + VIDEO_RENSA_DAGAR + ' dagar efter publicering.'));
+        } else {
+          delar.push(h('video', { class: 'video-spelare', controls: true, playsinline: true, preload: 'metadata', src: VIDEO_URL + '&atgard=visa&id=' + senaste.id }));
+          const knappar = h('div', { class: 'video-knappar' },
+            senaste.status !== 'godkand' ? h('button', { type: 'button', class: 'knapp knapp-godkann', onclick: () => besluta(senaste, 'godkand') }, '✓ Godkänn') : null,
+            h('button', { type: 'button', class: 'knapp', onclick: () => { visaAndra = !visaAndra; fyll(); } }, 'Begär ändringar'),
+            h('a', { class: 'knapp knapp-svart', href: VIDEO_URL + '&atgard=ladda&id=' + senaste.id + '&namn=' + encodeURIComponent(videoFilnamn(aktuellt, senaste)) }, '↓ Ladda ner'));
+          delar.push(knappar);
+          if (visaAndra) {
+            const t = h('textarea', { rows: '2', placeholder: 'Vad ska ändras? T.ex. "Byt musik" eller "Kortare intro"' });
+            delar.push(h('div', { class: 'video-andra' }, t,
+              h('button', { type: 'button', class: 'knapp knapp-svart', onclick: () => {
+                const text = t.value.trim();
+                if (!text) { t.focus(); return; }
+                visaAndra = false;
+                besluta(senaste, 'andras', text);
+              } }, 'Skicka')));
+            setTimeout(() => t.focus(), 0);
+          }
+          let taBortTimer = null;
+          const taBort = h('button', { type: 'button', class: 'lank video-ta-bort', onclick: () => {
+            if (!taBort.classList.contains('bekrafta')) {
+              taBort.classList.add('bekrafta'); taBort.textContent = 'Klicka igen för att ta bort v' + senaste.version;
+              taBortTimer = setTimeout(() => { taBort.classList.remove('bekrafta'); taBort.textContent = 'Ta bort den här versionen'; }, 5000);
+              return;
+            }
+            clearTimeout(taBortTimer);
+            fetch(VIDEO_URL + '&atgard=radera&id=' + senaste.id, { method: 'POST', credentials: 'same-origin', headers: { 'X-Planering': '1' } }).catch(() => {});
+            andra('Tog bort video v' + senaste.version + ' från "' + k.titel + '"', (d) => {
+              const x = hitta(d, k.id);
+              if (x) x.videor = (x.videor || []).filter((v) => v.id !== senaste.id);
+            });
+            fyll();
+          } }, 'Ta bort den här versionen');
+          delar.push(taBort);
+        }
+      }
+      if (versioner.length > 1) {
+        delar.push(h('details', { class: 'video-aldre' }, h('summary', {}, 'Tidigare versioner (' + (versioner.length - 1) + ')'),
+          versioner.slice(1).map((v) => versionRad(v, false))));
+      }
+      sektion.replaceChildren(...delar, filval);
+    }
+    fyll();
+    return sektion;
   }
 
   function ritaKalenderLankar(k) {
