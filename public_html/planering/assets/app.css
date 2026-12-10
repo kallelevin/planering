@@ -366,3 +366,4 @@ section[hidden] { display: none; }
   .bib-rutnat { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .bib-knappar { flex-direction: column; }
 }
+a.knapp-ladda { font-weight: 600; }

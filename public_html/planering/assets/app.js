@@ -1079,7 +1079,7 @@
           h('p', { class: 'bib-info' }, [datum, 'Uppladdad ' + kortDatum(String(v.uppladdad || '').slice(0, 10)) + (v.uppladdadAv ? ' av ' + v.uppladdadAv : ''), n > 1 ? n + ' versioner' : null].filter(Boolean).join(' · ')),
           h('div', { class: 'bib-knappar' },
             h('button', { type: 'button', class: 'knapp', onclick: () => oppnaKort(k.id) }, 'Öppna'),
-            h('a', { class: 'knapp knapp-svart', href: VIDEO_URL + '&atgard=ladda&id=' + v.id + '&namn=' + encodeURIComponent(videoFilnamn(k, v)) }, '↓ Ladda ner'))));
+            h('a', { class: 'knapp knapp-ladda', href: VIDEO_URL + '&atgard=ladda&id=' + v.id + '&namn=' + encodeURIComponent(videoFilnamn(k, v)) }, '↓ Ladda ner'))));
     };
 
     return h('div', { class: 'bibliotek' },
@@ -1191,7 +1191,7 @@
           const knappar = h('div', { class: 'video-knappar' },
             senaste.status !== 'godkand' ? h('button', { type: 'button', class: 'knapp knapp-godkann', onclick: () => besluta(senaste, 'godkand') }, '✓ Godkänn') : null,
             h('button', { type: 'button', class: 'knapp', onclick: () => { visaAndra = !visaAndra; fyll(); } }, 'Begär ändringar'),
-            h('a', { class: 'knapp knapp-svart', href: VIDEO_URL + '&atgard=ladda&id=' + senaste.id + '&namn=' + encodeURIComponent(videoFilnamn(aktuellt, senaste)) }, '↓ Ladda ner'));
+            h('a', { class: 'knapp knapp-ladda', href: VIDEO_URL + '&atgard=ladda&id=' + senaste.id + '&namn=' + encodeURIComponent(videoFilnamn(aktuellt, senaste)) }, '↓ Ladda ner'));
           delar.push(knappar);
           if (visaAndra) {
             const t = h('textarea', { rows: '2', placeholder: 'Vad ska ändras? T.ex. "Byt musik" eller "Kortare intro"' });
