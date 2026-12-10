@@ -253,6 +253,46 @@
     statistik: h('button', { class: 'flik', onclick: () => byttVy('statistik') }, 'Statistik'),
   };
   const jagKnapp = h('button', { class: 'lank jag', onclick: () => valjJag() });
+
+  /* ---------- installera som app ---------- */
+  const arIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const arInstallerad = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  let installPrompt = null;
+  const installKnapp = h('button', { type: 'button', class: 'lank install', hidden: true, onclick: () => installera() }, '📲 Installera appen');
+  const visaInstall = () => {
+    installKnapp.hidden = arInstallerad() || !(installPrompt || arIos || /android/i.test(navigator.userAgent));
+  };
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; visaInstall(); });
+  window.addEventListener('appinstalled', () => { installPrompt = null; visaInstall(); });
+  visaInstall();
+
+  async function installera() {
+    if (installPrompt) {
+      installPrompt.prompt();
+      try { await installPrompt.userChoice; } catch { /* avbrutet */ }
+      installPrompt = null;
+      visaInstall();
+      return;
+    }
+    const steg = arIos
+      ? [['1', 'Öppna sidan i Safari.'],
+         ['2', 'Tryck på Dela-knappen, fyrkanten med en pil uppåt (längst ner eller uppe i adressfältet).'],
+         ['3', 'Bläddra ner och välj "Lägg till på hemskärmen".'],
+         ['4', 'Tryck "Lägg till". Appen ligger nu bland dina andra appar.']]
+      : [['1', 'Öppna sidan i Chrome.'],
+         ['2', 'Tryck på menyn med tre prickar uppe till höger.'],
+         ['3', 'Välj "Installera app" eller "Lägg till på startskärmen".'],
+         ['4', 'Bekräfta. Appen ligger nu bland dina andra appar.']];
+    const bakgrund = h('div', { class: 'bakgrund', onclick: (e) => { if (e.target === bakgrund) bakgrund.remove(); } },
+      h('div', { class: 'modal modal-liten install-modal' },
+        h('h2', {}, 'Installera på telefonen'),
+        h('p', {}, arIos ? 'Så lägger du ICA Content Planner som en app på din iPhone:' : 'Så lägger du ICA Content Planner som en app på din telefon:'),
+        h('ol', { class: 'install-steg' }, steg.map(([n, t]) => h('li', {}, h('span', { class: 'install-nr' }, n), h('span', {}, t)))),
+        h('p', { class: 'install-not' }, 'Första gången du öppnar appen loggar du in med samma lösenord som vanligt.'),
+        h('div', { class: 'modal-knappar' }, h('span', { class: 'flex' }),
+          h('button', { type: 'button', class: 'knapp knapp-svart', onclick: () => bakgrund.remove() }, 'Okej'))));
+    document.body.append(bakgrund);
+  }
   const forslagBadge = h('span', { class: 'badge', hidden: true });
   const nyIdeKnapp = h('button', { class: 'knapp knapp-svart', onclick: () => oppnaNyIde() }, '+', h('span', { class: 'ny-text' }, ' Ny idé'), forslagBadge);
   const huvud = h('header', { class: 'topp' },
@@ -266,6 +306,7 @@
       nyIdeKnapp),
     h('div', { class: 'topp-hoger' },
       statusEl,
+      installKnapp,
       jagKnapp),
     h('a', { class: 'lank logga-ut', href: rot.dataset.loggaUt }, 'Logga ut'));
   const yta = h('main', { class: 'yta' });

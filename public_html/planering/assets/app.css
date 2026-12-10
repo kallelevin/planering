@@ -367,3 +367,14 @@ section[hidden] { display: none; }
   .bib-knappar { flex-direction: column; }
 }
 a.knapp-ladda { font-weight: 600; }
+
+/* installera som app */
+.install { white-space: nowrap; }
+.install-steg { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+.install-steg li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; }
+.install-nr { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.install-not { color: var(--dov); font-size: 13.5px; }
+@media (display-mode: standalone) {
+  .topp { padding-top: max(12px, env(safe-area-inset-top)); }
+}
+.install-modal .install-steg, .install-modal .install-not { text-align: left; }

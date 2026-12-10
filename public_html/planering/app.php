@@ -45,12 +45,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['losenord'])) {
 }
 
 $namn = (string) ($kund['namn'] ?? $slug);
-$version = '28';
+$version = '29';
 $verktyg = 'ICA Content Planner';
 
 // Valfritt kundtema: tema.css och logga.(svg|png|webp|jpg) i kundens mapp
 $kundMapp = __DIR__ . '/' . $slug;
 $temaCss = is_file($kundMapp . '/tema.css') ? $bas . 'tema.css?v=' . filemtime($kundMapp . '/tema.css') : '';
+$manifest = is_file($kundMapp . '/manifest.json') ? $bas . 'manifest.json?v=' . filemtime($kundMapp . '/manifest.json') : '';
 $logga = '';
 foreach (['svg', 'png', 'webp', 'jpg'] as $ext) {
     if (is_file($kundMapp . '/logga.' . $ext)) { $logga = $bas . 'logga.' . $ext . '?v=' . filemtime($kundMapp . '/logga.' . $ext); break; }
@@ -64,6 +65,17 @@ foreach (['svg', 'png', 'webp', 'jpg'] as $ext) {
 <title><?= $h($verktyg) ?> · <?= $h($namn) ?></title>
 <link rel="stylesheet" href="/planering/assets/app.css?v=<?= $version ?>">
 <?php if ($temaCss): ?><link rel="stylesheet" href="<?= $h($temaCss) ?>"><?php endif; ?>
+<?php if ($manifest): ?>
+<link rel="manifest" href="<?= $h($manifest) ?>">
+<meta name="theme-color" content="#e3000b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ICA Planner">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="<?= $h($bas) ?>ikon.php?s=apple">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= $h($bas) ?>ikon.php?s=32">
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('<?= $h($bas) ?>sw.js', { scope: '<?= $h($bas) ?>' }).catch(function () {});</script>
+<?php endif; ?>
 </head>
 <body class="<?= $temaCss ? 'har-tema' : '' ?>">
 <?php if (!planering_inloggad($slug)): ?>
