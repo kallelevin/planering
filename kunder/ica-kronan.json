@@ -3247,7 +3247,19 @@
             "kommentarer": [],
             "skapad": "2026-12-03T12:05:09.487Z",
             "andrad": "2026-12-03T12:43:58.511Z",
-            "skapadAv": "Kalle"
+            "skapadAv": "Kalle",
+            "videor": [
+                {
+                    "id": "tptpuz25548d31f40a",
+                    "ext": "mp4",
+                    "namn": "7 procent 16 dec.mp4",
+                    "storlek": 36685539,
+                    "version": 1,
+                    "uppladdad": "2026-12-10T09:47:24.487Z",
+                    "uppladdadAv": "Kalle",
+                    "status": "vantar"
+                }
+            ]
         },
         {
             "id": "mx7jpryolpnzd",
@@ -3269,7 +3281,7 @@
             "skapadAv": "Kalle"
         }
     ],
-    "uppdaterad": "2026-12-07T05:35:49.000Z",
+    "uppdaterad": "2026-12-10T09:47:23+00:00",
     "forslag": [
         {
             "id": "1a231da85618mvto",
@@ -3826,7 +3838,7 @@
                     "kommentarer": 0,
                     "delningar": 2,
                     "sparade": 0,
-                    "tittartidSek": 10.0
+                    "tittartidSek": 10
                 },
                 {
                     "id": "18130257439795061",
@@ -4021,7 +4033,7 @@
                     "kommentarer": 1,
                     "delningar": 2,
                     "sparade": 0,
-                    "tittartidSek": 21.0
+                    "tittartidSek": 21
                 },
                 {
                     "id": "18104810669461107",
@@ -4182,7 +4194,7 @@
                     "kommentarer": 0,
                     "delningar": 0,
                     "sparade": 0,
-                    "tittartidSek": 6.0
+                    "tittartidSek": 6
                 },
                 {
                     "id": "18103813093976805",
@@ -4292,7 +4304,7 @@
                     "kommentarer": 1,
                     "delningar": 0,
                     "sparade": 0,
-                    "tittartidSek": 13.0
+                    "tittartidSek": 13
                 }
             ]
         },
