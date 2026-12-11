@@ -3244,7 +3244,14 @@
             ],
             "inlagg": [],
             "statistik": [],
-            "kommentarer": [],
+            "kommentarer": [
+                {
+                    "id": "mximrcalg96hu",
+                    "av": "ICA Kronan",
+                    "tid": "2026-12-11T06:54:05.565Z",
+                    "text": "Godkände video v1."
+                }
+            ],
             "skapad": "2026-12-03T12:05:09.487Z",
             "andrad": "2026-12-03T12:43:58.511Z",
             "skapadAv": "Kalle",
@@ -3257,7 +3264,12 @@
                     "version": 1,
                     "uppladdad": "2026-12-10T09:47:24.487Z",
                     "uppladdadAv": "Kalle",
-                    "status": "vantar"
+                    "status": "godkand",
+                    "beslut": {
+                        "av": "ICA Kronan",
+                        "tid": "2026-12-11T06:54:05.565Z",
+                        "text": ""
+                    }
                 }
             ]
         },
@@ -3281,7 +3293,7 @@
             "skapadAv": "Kalle"
         }
     ],
-    "uppdaterad": "2026-12-10T09:47:23+00:00",
+    "uppdaterad": "2026-12-11T06:54:05+00:00",
     "forslag": [
         {
             "id": "1a231da85618mvto",
