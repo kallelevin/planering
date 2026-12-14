@@ -3326,7 +3326,19 @@
             "kommentarer": [],
             "skapad": "2026-12-03T12:43:25.776Z",
             "andrad": "2026-12-03T12:43:40.057Z",
-            "skapadAv": "Kalle"
+            "skapadAv": "Kalle",
+            "videor": [
+                {
+                    "id": "tq1hqaafb7b5e66f39",
+                    "ext": "mp4",
+                    "namn": "Stammis Onsdag 16 december.mp4",
+                    "storlek": 15484873,
+                    "version": 1,
+                    "uppladdad": "2026-12-14T14:32:35.151Z",
+                    "uppladdadAv": "Kalle",
+                    "status": "vantar"
+                }
+            ]
         },
         {
             "id": "mxj0b96rtngjl",
@@ -3347,7 +3359,7 @@
             "skapadAv": "ICA Kronan"
         }
     ],
-    "uppdaterad": "2026-12-14T05:37:07.648Z",
+    "uppdaterad": "2026-12-14T14:32:34+00:00",
     "forslag": [
         {
             "id": "1a231da85618mvto",
@@ -3970,7 +3982,7 @@
                     "kommentarer": 0,
                     "delningar": 2,
                     "sparade": 0,
-                    "tittartidSek": 10.0
+                    "tittartidSek": 10
                 },
                 {
                     "id": "18130257439795061",
@@ -4326,7 +4338,7 @@
                     "kommentarer": 0,
                     "delningar": 0,
                     "sparade": 0,
-                    "tittartidSek": 6.0
+                    "tittartidSek": 6
                 },
                 {
                     "id": "18103813093976805",
@@ -4436,7 +4448,7 @@
                     "kommentarer": 1,
                     "delningar": 0,
                     "sparade": 0,
-                    "tittartidSek": 13.0
+                    "tittartidSek": 13
                 }
             ]
         },
