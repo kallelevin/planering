@@ -3347,7 +3347,7 @@
             "skapadAv": "ICA Kronan"
         }
     ],
-    "uppdaterad": "2026-12-14T04:40:09.603Z",
+    "uppdaterad": "2026-12-14T05:37:07.648Z",
     "forslag": [
         {
             "id": "1a231da85618mvto",
@@ -3534,6 +3534,23 @@
             "kommentarer": [],
             "skapad": "2026-12-07T05:35:49.000Z",
             "andrad": "2026-12-07T05:35:49.000Z",
+            "skapadAv": "Claude"
+        },
+        {
+            "id": "mxmubx34jelam",
+            "titel": "Kronan 2026, wrapped: årets höjdpunkter",
+            "beskrivning": "Idéförslag (vecka 51).\n\nIdé: En snabb årskrönika i \"Wrapped\"-stil: \"Kronan 2026, wrapped\". Personalen håller upp skyltar eller pekar i butiken medan texten på skärmen räknar upp årets händelser, till exempel den nya kaffemaskinen, ombyggda ost- och gottedisken, HLR-utbildningen och det nya staketet vid parkeringen. Avsluta med ett tack till kunderna och en fråga i texten: vad var ditt bästa köp på Kronan i år?\n\nVarför nu: Wrapped- och årskrönikor trendar på Reels i december. Inlägg bakom kulisserna om butikens förändringar och personalen (Goe Fredrik, brandutbildningen, ombyggnader) har varit bland de bästa organiskt på Instagram efter tävlingarna.\n\nKälla: https://later.com/blog/instagram-reels-trends?variation=A",
+            "status": "ide",
+            "inspelning": "",
+            "publicering": "2026-12-30",
+            "ansvarig": "",
+            "kanaler": [
+                "Instagram",
+                "Facebook"
+            ],
+            "kommentarer": [],
+            "skapad": "2026-12-14T05:37:07.648Z",
+            "andrad": "2026-12-14T05:37:07.648Z",
             "skapadAv": "Claude"
         }
     ],
