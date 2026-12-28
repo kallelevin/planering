@@ -163,7 +163,14 @@
                 "Instagram",
                 "Facebook"
             ],
-            "kommentarer": [],
+            "kommentarer": [
+                {
+                    "id": "my78pssxw0g0f",
+                    "av": "ICA Kronan",
+                    "tid": "2026-12-28T12:15:13.425Z",
+                    "text": "Godkände video v1."
+                }
+            ],
             "skapad": "2026-12-01T13:36:35.000Z",
             "andrad": "2026-12-01T13:36:35.000Z",
             "skapadAv": "Kalle",
@@ -176,7 +183,12 @@
                     "version": 1,
                     "uppladdad": "2026-12-28T11:52:18.402Z",
                     "uppladdadAv": "Kalle",
-                    "status": "vantar"
+                    "status": "godkand",
+                    "beslut": {
+                        "av": "ICA Kronan",
+                        "tid": "2026-12-28T12:15:13.425Z",
+                        "text": ""
+                    }
                 }
             ]
         },
@@ -3401,7 +3413,7 @@
             "skapadAv": "ICA Kronan"
         }
     ],
-    "uppdaterad": "2026-12-28T11:52:15+00:00",
+    "uppdaterad": "2026-12-28T12:15:13+00:00",
     "forslag": [
         {
             "id": "1a231da85618mvto",
