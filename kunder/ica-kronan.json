@@ -3428,10 +3428,22 @@
             "kommentarer": [],
             "skapad": "2026-12-29T10:38:23.271Z",
             "andrad": "2026-12-29T10:38:23.271Z",
-            "skapadAv": "Kalle"
+            "skapadAv": "Kalle",
+            "videor": [
+                {
+                    "id": "tqsywu45d5453f30f9",
+                    "ext": "mp4",
+                    "namn": "Senior- och familjerabatt 4x5.mp4",
+                    "storlek": 20619798,
+                    "version": 1,
+                    "uppladdad": "2026-12-29T10:38:55.392Z",
+                    "uppladdadAv": "Kalle",
+                    "status": "vantar"
+                }
+            ]
         }
     ],
-    "uppdaterad": "2026-12-29T10:38:22+00:00",
+    "uppdaterad": "2026-12-29T10:38:54+00:00",
     "forslag": [
         {
             "id": "1a231da85618mvto",
